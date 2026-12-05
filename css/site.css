@@ -789,3 +789,7 @@ footer>*{position:relative}
 .pv-share .btn:disabled{opacity:.6;cursor:progress}
 .pv-c>div{flex-wrap:wrap}
 .sim{overflow-x:clip}
+
+/* foto do Richard no topo: enquadra do nome até o @ */
+.hphoto.richard img{height:auto;aspect-ratio:4/5;object-position:50% 17%}
+@media (max-width:640px){.hphoto.richard img{height:auto;aspect-ratio:4/5;object-position:50% 17%}}

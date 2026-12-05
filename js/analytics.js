@@ -2,7 +2,7 @@
    1) Crie uma conta no Google Analytics 4 (analytics.google.com) e copie o "ID de métricas" (começa com G-).
    2) Cole aqui entre as aspas e suba o arquivo no GitHub. Sem ID, nada é medido nem enviado. */
 (function(){
-  var GA_ID = "";   // exemplo: "G-ABC123XYZ9"
+  var GA_ID = "G-8ME918VR7C";
 
   window.dataLayer = window.dataLayer || [];
   window.smTrack = function(name, params){

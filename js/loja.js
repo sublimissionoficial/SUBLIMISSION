@@ -80,7 +80,7 @@
     var l={pid:cur.id,tam:st.tam,cor:st.cor,nome:st.nome.trim(),arte:o.arte?st.arte:"",obs:st.obs.trim(),qty:st.qty};
     var f=cart.filter(function(x){return sig(x)===sig(l);})[0];
     if(f) f.qty=Math.min(99,f.qty+l.qty); else cart.push(l);
-    save(); badge(); toast("Adicionado ao carrinho");
+    save(); badge(); toast("Adicionado ao carrinho"); if(window.smTrack) smTrack("adicionar_carrinho",{item:cur.nome,valor:cur.preco||0});
     document.querySelectorAll(".cartlink").forEach(function(c){ c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); });
     ["addBtn","addBtn2"].forEach(function(id){ var b=$(id); if(!b) return; var t=b.getAttribute("data-t")||b.textContent;
       b.setAttribute("data-t",t); b.innerHTML='<span class="spin" aria-hidden="true"></span>Adicionando';
@@ -134,7 +134,7 @@
     document.querySelectorAll(".cartlink .cnt").forEach(function(c){ c.hidden=!n; c.textContent=n; });
     var f=$("fab"); if(f) f.classList.toggle("show", n>0 && !/carrinho/.test(location.hash)); }
   function route(){
-    var h=location.hash||"#/", m=h.match(/^#\/produto\/([\w-]+)/);
+    var h=location.hash||"#/", m=h.match(/^#\/produto\/([\w-]+)/), mc=h.match(/^#\/(kimonos|camisas|avulsos)$/); if(mc) cat=mc[1];
     ["v-cat","v-prod","v-cart"].forEach(function(v){ $(v).hidden=true; });
     if(m){ $("v-prod").hidden=false; renderProd(m[1]); document.title=(BY[m[1]]?BY[m[1]].nome+" | ":"")+"Loja Sublimission"; }
     else if(/^#\/carrinho/.test(h)){ $("v-cart").hidden=false; renderCart(); document.title="Carrinho | Loja Sublimission"; }
@@ -157,7 +157,7 @@
     else if((b=t.closest("[data-dec]"))){ i=+b.getAttribute("data-dec"); cart[i].qty=Math.max(1,cart[i].qty-1); }
     else if((b=t.closest("[data-rm]"))){ cart.splice(+b.getAttribute("data-rm"),1); }
     else if(t.id==="clr"||t.id==="clr2"){ if(confirm("Esvaziar o carrinho?")) cart=[]; else return; }
-    else if(t.closest("#send")){ var s=$("send"); s.href=wa(build()); logOrder(); return; }
+    else if(t.closest("#send")){ var s=$("send"); s.href=wa(build()); logOrder(); if(window.smTrack) smTrack("finalizar_pedido",{valor:totals().total}); return; }
     else return;
     save(); renderCart(); badge();
   });

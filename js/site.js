@@ -49,45 +49,120 @@ var IG_USER = "sublimission_";
     modal.addEventListener("click",function(e){ if(e.target===modal) closeM(); });
     document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeM(); });
   }
-  // prévia do nome no kimono
+  // prévia do nome no kimono e na camisa
   (function(){
     var st=$("pvStage"); if(!st) return;
-    var N=$("pvN"),A=$("pvA"),At=$("pvAt"),Ai=$("pvAi"),I=$("pvI"),L=$("pvL"),M=$("pvM"),cor="#0b0b0b",corNome="Preto",fonte="Esportiva",estilo="Sólido",sty="solid",kim="Branco";
+    var N=$("pvN"),A=$("pvA"),At=$("pvAt"),Ai=$("pvAi"),I=$("pvI"),L=$("pvL"),M=$("pvM"),K=$("pvK");
+    var S={mode:"kimono",cor:"#0b0b0b",corNome:"Preto",fonte:"Esportiva",ff:"'Saira Condensed',sans-serif",fs:"italic",fw:"900",estilo:"Sólido",sty:"solid",kim:"Branco",kk:"branco",cam:"Preto",ck:"preto",ccol:"#15161a"};
+    var LAY={kimono:{n:.166,l:.214,a:.35,ah:.27,i:.789,m:.117},camisa:{n:.29,l:.345,a:.52,ah:.28,i:.8,m:.225}};
+    function shirtUri(c){ var d="M335 150 Q450 205 565 150 L735 205 L875 360 L760 470 L725 430 L738 1080 L162 1080 L175 430 L140 470 L25 360 L165 205 Z";
+      var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1194"><defs><linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-opacity=".42"/><stop offset=".24" stop-opacity="0"/><stop offset=".76" stop-opacity="0"/><stop offset="1" stop-opacity=".42"/></linearGradient><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs><rect width="900" height="1194" fill="#050914"/><path d="'+d+'" fill="'+c+'"/><path d="'+d+'" fill="url(#s)"/><path d="'+d+'" fill="url(#v)"/><path d="M322 140 Q450 222 578 140 L566 164 Q450 240 334 164 Z" fill="#000" fill-opacity=".38"/><path d="M735 205 Q752 330 725 430 M165 205 Q148 330 175 430" stroke="#000" stroke-opacity=".28" stroke-width="3" fill="none"/><path d="M178 1056 H722" stroke="#000" stroke-opacity=".3" stroke-width="3" stroke-dasharray="10 7"/></svg>';
+      return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg); }
     function fit(el,mw,mh,base){ var w=st.clientWidth; if(!w) return; var f=w*base/100; el.style.fontSize=f+"px";
       var n=0; while(n++<40 && f>6 && (el.scrollWidth>w*mw/100+1 || (mh && el.scrollHeight>w*mh/100*1.19+1))){ f*=.94; el.style.fontSize=f+"px"; } }
     function up(){
+      var cam=S.mode==="camisa";
       N.textContent=($("pvNome").value.trim()||"NOME").toUpperCase();
       At.textContent=($("pvArte").value.trim()||"SUA ARTE AQUI").toUpperCase();
       var ig=$("pvIg").value.trim()||"@seuinstagram"; if(ig.charAt(0)!=="@") ig="@"+ig; I.textContent=ig.toUpperCase();
-      st.style.setProperty("--pc",cor);
-      N.className="pv-t pv-n"+(sty==="solid"?"":" s-"+sty);
+      st.style.setProperty("--pc",S.cor);
+      st.setAttribute("data-m",S.mode);
+      N.className="pv-t pv-n"+(S.sty==="solid"?"":" s-"+S.sty);
       L.hidden=!$("pvLine").checked; M.hidden=!$("pvMark").checked;
       N.style.fontSize=""; I.style.fontSize=""; A.style.fontSize="";
       var w=st.clientWidth; if(!w) return;
       N.style.fontSize=(w*.11)+"px"; I.style.fontSize=(w*.062)+"px";
       fit(N,52,0,11); fit(I,62,0,6.2);
-      if(Ai.hidden){ A.style.fontSize=(w*.15)+"px"; var f=w*.15,n=0; while(n++<40&&f>6&&(At.scrollWidth>w*.66+1||At.offsetHeight>w*.27*1.19)){ f*=.94; A.style.fontSize=f+"px"; } }
+      if(Ai.hidden){ A.style.fontSize=(w*.15)+"px"; var f=w*.15,n=0,ah=cam?.28:.27; while(n++<40&&f>6&&(At.scrollWidth>w*.66+1||At.offsetHeight>w*ah*1.19)){ f*=.94; A.style.fontSize=f+"px"; } }
     }
     ["pvNome","pvArte","pvIg"].forEach(function(id){ $(id).addEventListener("input",up); });
     ["pvLine","pvMark"].forEach(function(id){ $(id).addEventListener("change",up); });
     function radios(sel,fn){ document.querySelectorAll(sel).forEach(function(b){ b.addEventListener("click",function(){
       document.querySelectorAll(sel).forEach(function(o){ o.setAttribute("aria-checked", String(o===b)); }); fn(b); up(); }); }); }
-    radios(".kc2",function(b){ kim=b.getAttribute("data-n"); var k=b.getAttribute("data-k");
-      $("pvK").src=k==="branco"?"img/kimono-limpo.jpg":"img/kimono-"+k+".jpg"; st.setAttribute("data-k",k);
-      var dark=k!=="branco", sw=document.querySelectorAll(".sw");
-      if(dark&&cor==="#0b0b0b"){ sw.forEach(function(o){ if(o.getAttribute("data-n")==="Branco") o.click(); }); }
-      if(!dark&&cor==="#f4f4f4"){ sw.forEach(function(o){ if(o.getAttribute("data-n")==="Preto") o.click(); }); } });
-    radios(".sw",function(b){ cor=b.getAttribute("data-c"); corNome=b.getAttribute("data-n"); });
-    radios(".stl",function(b){ sty=b.getAttribute("data-s"); estilo=b.textContent; });
-    radios(".fo",function(b){ fonte=b.textContent; st.style.setProperty("--pf",b.getAttribute("data-ff")); st.style.setProperty("--pi",b.getAttribute("data-fs")); st.style.setProperty("--pw",b.getAttribute("data-fw"));
-      if(document.fonts&&document.fonts.load){ document.fonts.load(b.getAttribute("data-fw")+" 40px "+b.getAttribute("data-ff").split(",")[0]).then(up); } });
+    function autoCor(dark){ var sw=document.querySelectorAll(".sw");
+      if(dark&&S.cor==="#0b0b0b"){ sw.forEach(function(o){ if(o.getAttribute("data-n")==="Branco") o.click(); }); }
+      if(!dark&&S.cor==="#f4f4f4"){ sw.forEach(function(o){ if(o.getAttribute("data-n")==="Preto") o.click(); }); } }
+    function applyBase(){
+      if(S.mode==="kimono"){ K.src=S.kk==="branco"?"img/kimono-limpo.jpg":"img/kimono-"+S.kk+".jpg"; st.setAttribute("data-k",S.kk); autoCor(S.kk!=="branco"); }
+      else { K.src=shirtUri(S.ccol); st.setAttribute("data-k",S.ck==="branco"?"branco":"preto"); autoCor(S.ck!=="branco"); }
+    }
+    radios(".kc2",function(b){ S.kim=b.getAttribute("data-n"); S.kk=b.getAttribute("data-k"); applyBase(); });
+    radios(".cc2",function(b){ S.cam=b.getAttribute("data-n"); S.ck=b.getAttribute("data-k"); S.ccol=b.getAttribute("data-col"); applyBase(); });
+    radios(".sw",function(b){ S.cor=b.getAttribute("data-c"); S.corNome=b.getAttribute("data-n"); });
+    radios(".stl",function(b){ S.sty=b.getAttribute("data-s"); S.estilo=b.textContent; });
+    radios(".fo",function(b){ S.fonte=b.textContent; S.ff=b.getAttribute("data-ff"); S.fs=b.getAttribute("data-fs"); S.fw=b.getAttribute("data-fw");
+      st.style.setProperty("--pf",S.ff); st.style.setProperty("--pi",S.fs); st.style.setProperty("--pw",S.fw);
+      if(document.fonts&&document.fonts.load){ document.fonts.load(S.fw+" 40px "+S.ff.split(",")[0]).then(up); } });
+    document.querySelectorAll(".md").forEach(function(b){ b.addEventListener("click",function(){
+      S.mode=b.getAttribute("data-m"); var cam=S.mode==="camisa";
+      document.querySelectorAll(".md").forEach(function(o){ var on=o===b; o.classList.toggle("on",on); o.setAttribute("aria-selected",String(on)); });
+      $("pvKim").hidden=cam; $("pvCam").hidden=!cam;
+      $("pvAdd").setAttribute("href",cam?"loja.html#/camisas":"loja.html#/produto/completa");
+      $("pvPr").textContent=cam?"Camisa personalizada: R$ 100,00 + frete.":"Personalização completa: R$ 170,00 + frete.";
+      K.alt=cam?"Prévia da camisa de treino, vista das costas":"Prévia do kimono, vista das costas";
+      applyBase(); up(); }); });
     $("pvFile").addEventListener("change",function(){ var f=this.files&&this.files[0]; if(!f||!/^image\//.test(f.type)) return;
       var r=new FileReader(); r.onload=function(){ Ai.src=r.result; Ai.hidden=false; At.hidden=true; $("pvRm").hidden=false; up(); }; r.readAsDataURL(f); });
     $("pvRm").addEventListener("click",function(){ Ai.hidden=true; Ai.removeAttribute("src"); At.hidden=false; $("pvRm").hidden=true; $("pvFile").value=""; up(); });
     $("pvAdd").addEventListener("click",function(){
       var n=$("pvNome").value.trim(), a=$("pvArte").value.trim(), g=$("pvIg").value.trim();
-      try{ localStorage.setItem("sm-previa",JSON.stringify({nome:n,arte:Ai.hidden?a:"",ig:g,cor:corNome,kimono:kim,fonte:fonte,estilo:estilo})); }catch(_){}
+      try{ localStorage.setItem("sm-previa",JSON.stringify({nome:n,arte:Ai.hidden?a:"",ig:g,cor:S.corNome,kimono:S.mode==="kimono"?S.kim:"",fonte:S.fonte,estilo:S.estilo})); }catch(_){}
+      if(window.smTrack) smTrack("simulador_pedir",{modo:S.mode});
     });
+    /* ---- imagem para baixar / compartilhar ---- */
+    function load(src){ return new Promise(function(res,rej){ var i=new Image(); i.onload=function(){res(i)}; i.onerror=rej; i.src=src; }); }
+    function render(){
+      var W=900,H=1194,BAR=96,cam=S.mode==="camisa",Ly=LAY[S.mode];
+      var cv=document.createElement("canvas"); cv.width=W; cv.height=H+BAR; var x=cv.getContext("2d");
+      var jobs=[load(K.src), load("img/sm-mark.png"), Ai.hidden?Promise.resolve(null):load(Ai.src)];
+      var fam=S.ff.split(",")[0];
+      var fl=document.fonts&&document.fonts.load?document.fonts.load(S.fw+" 60px "+fam):Promise.resolve();
+      return Promise.all(jobs.concat([fl])).then(function(r){
+        var base=r[0],mark=r[1],logo=r[2], dark=(cam?S.ck!=="branco":S.kk!=="branco"), cx=W*.515;
+        x.fillStyle="#050914"; x.fillRect(0,0,W,H+BAR); x.drawImage(base,0,0,W,H);
+        x.globalCompositeOperation=dark?"source-over":"multiply"; x.textAlign="center"; x.textBaseline="middle";
+        var txt=(S.sty==="solid"?"":"");
+        function font(px){ return (S.fs==="italic"?"italic ":"")+S.fw+" "+px+"px "+S.ff; }
+        function fitW(t,px,maxW){ x.font=font(px); while(x.measureText(t).width>maxW&&px>8){ px*=.95; x.font=font(px); } return px; }
+        // nome
+        var nome=N.textContent, px=fitW(nome,W*.11,W*.52); x.font=font(px);
+        if(S.sty==="outline"){ x.lineWidth=W*.0045; x.strokeStyle=S.cor; x.strokeText(nome,cx,H*Ly.n); }
+        else if(S.sty==="grad"){ var g=x.createLinearGradient(0,H*Ly.n-px/2,0,H*Ly.n+px/2); g.addColorStop(.35,S.cor); g.addColorStop(1,"#3d8bff"); x.fillStyle=g; x.fillText(nome,cx,H*Ly.n); }
+        else { x.fillStyle=S.cor; x.fillText(nome,cx,H*Ly.n); }
+        if(!L.hidden){ x.fillStyle=S.cor; x.fillRect(cx-W*.27,H*Ly.l,W*.54,W*.0055); }
+        // arte
+        var ay=H*Ly.a, aw=W*.66, ah=H*Ly.ah;
+        if(logo){ var sc=Math.min(aw/logo.width,ah/logo.height); x.drawImage(logo,cx-logo.width*sc/2,ay-logo.height*sc/2,logo.width*sc,logo.height*sc); }
+        else { var t=At.textContent, words=t.split(" "), fz=W*.15, lines;
+          for(var k=0;k<40;k++){ x.font=font(fz); lines=[]; var cur="";
+            words.forEach(function(w2){ var tt=cur?cur+" "+w2:w2; if(x.measureText(tt).width>aw&&cur){ lines.push(cur); cur=w2; } else cur=tt; }); lines.push(cur);
+            var wide=Math.max.apply(null,lines.map(function(l){return x.measureText(l).width})); if(wide<=aw&&lines.length*fz*.95<=ah) break; fz*=.94; }
+          x.fillStyle=S.cor; lines.forEach(function(l,i){ x.fillText(l,cx,ay+(i-(lines.length-1)/2)*fz*.95); }); }
+        // instagram
+        var ig=I.textContent, p2=fitW(ig,W*.062,W*.62); x.font=font(p2); x.fillStyle=S.cor; x.fillText(ig,cx,H*Ly.i);
+        x.globalCompositeOperation="source-over";
+        if(!M.hidden){ var mw=W*.066; x.drawImage(mark,cx-mw/2,H*Ly.m-mw*mark.height/mark.width/2,mw,mw*mark.height/mark.width); }
+        // faixa Sublimission
+        x.fillStyle="#03050a"; x.fillRect(0,H,W,BAR);
+        var mh=BAR*.6, mw2=mh*mark.width/mark.height; x.drawImage(mark,36,H+(BAR-mh)/2,mw2,mh);
+        x.textAlign="left"; x.fillStyle="#eef3ff"; x.font="800 34px 'Saira Condensed',Arial Narrow,sans-serif"; x.fillText("SUBLIMISSION",36+mw2+20,H+BAR/2-12);
+        x.fillStyle="#63b4ff"; x.font="600 24px Saira,Arial,sans-serif"; x.fillText("@sublimission_ · Rio de Janeiro",36+mw2+20,H+BAR/2+22);
+        return cv; });
+    }
+    function blobOf(cv){ return new Promise(function(res){ cv.toBlob(res,"image/png"); }); }
+    function dl(blob){ var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="meu-visual-sublimission.png"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); },4000); }
+    function busy(b,t,on){ b.disabled=on; if(on){ b.setAttribute("data-t",b.textContent); b.textContent=t; } else b.textContent=b.getAttribute("data-t")||b.textContent; }
+    $("pvDl").addEventListener("click",function(){ var b=this; busy(b,"Gerando...",true);
+      render().then(blobOf).then(function(bl){ dl(bl); if(window.smTrack) smTrack("simulador_baixar",{modo:S.mode}); }).catch(function(){ alert("Não foi possível gerar a imagem. Tente de novo."); }).then(function(){ busy(b,"",false); }); });
+    $("pvSh").addEventListener("click",function(){ var b=this; busy(b,"Gerando...",true);
+      var cam=S.mode==="camisa", nome=$("pvNome").value.trim();
+      var msg="Olá, Sublimission! Montei este visual no simulador"+(nome?" ("+nome+")":"")+" e quero pedir "+(cam?"uma camisa":"um kimono")+".";
+      render().then(blobOf).then(function(bl){
+        var f=new File([bl],"meu-visual-sublimission.png",{type:"image/png"});
+        if(navigator.canShare&&navigator.canShare({files:[f]})) return navigator.share({files:[f],text:msg}).catch(function(){});
+        dl(bl); var w=window.open("https://wa.me/5521995851494?text="+encodeURIComponent(msg+" Estou anexando a imagem do visual."),"_blank");
+        if(window.smTrack) smTrack("simulador_whatsapp",{modo:S.mode});
+      }).catch(function(){ alert("Não foi possível gerar a imagem. Tente de novo."); }).then(function(){ busy(b,"",false); }); });
     window.addEventListener("resize",up);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(up);
     up();

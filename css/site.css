@@ -769,3 +769,23 @@ footer>*{position:relative}
 .cl-head p{color:var(--mut);margin:0}
 .btn.danger{border-color:#7a2a35;color:#ff9aa6;padding:.55rem 1.1rem;font-size:.9rem;min-height:44px}
 .btn.danger:hover{border-color:#ff6b6b}
+
+/* simulador: camisa, modos e compartilhar */
+.pv-mode{display:flex;gap:.5rem;flex-wrap:wrap}
+.md{flex:1;min-width:140px;padding:.8rem 1.2rem;background:var(--panel);color:var(--fg);border:2px solid var(--line);font-family:var(--display);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:1.05rem;cursor:pointer;min-height:48px;transition:border-color .15s,background .15s}
+.md:hover{border-color:var(--sky)}
+.md.on{background:var(--grad);border-color:transparent}
+.cc2{display:inline-flex;align-items:center;gap:.6rem;padding:.6rem 1rem;background:#060a14;color:var(--fg);border:2px solid var(--line);font-family:var(--display);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:1rem;cursor:pointer;min-height:44px}
+.cc2 i{width:20px;height:20px;border-radius:50%;background:var(--c);border:1px solid #fff6}
+.cc2:hover{border-color:var(--sky)}
+.cc2[aria-checked="true"]{border-color:var(--blue);background:linear-gradient(160deg,#0f2a6b,#091535)}
+.pv-stage[data-m="camisa"] .pv-n{top:29%}
+.pv-stage[data-m="camisa"] .pv-l{top:34.5%}
+.pv-stage[data-m="camisa"] .pv-a{top:52%;height:28%}
+.pv-stage[data-m="camisa"] .pv-i{top:80%}
+.pv-stage[data-m="camisa"]>img.pv-m{top:22.5%}
+.pv-share{display:flex;gap:.8rem;flex-wrap:wrap}
+.pv-share .btn{flex:1;min-width:160px}
+.pv-share .btn:disabled{opacity:.6;cursor:progress}
+.pv-c>div{flex-wrap:wrap}
+.sim{overflow-x:clip}

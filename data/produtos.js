@@ -9,7 +9,7 @@
 window.SM = {
   whatsapp: "5521995851494",
   instagram: "sublimission_",
-  sheetUrl: "",            /* link do Apps Script (opcional) */
+  sheetUrl: "https://script.google.com/macros/s/AKfycbycydNajxbbUJxMHAAawI5MGRdYyojCPauovCMyViAL509bl9_MJF7sPM36a-Q5Vps/exec",            /* link do Apps Script (opcional) */
   vetorizacao: 40,         /* valor da vetorização da arte */
   categorias: [
     { id: "kimonos", nome: "Kimonos personalizados" },

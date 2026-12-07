@@ -61,7 +61,7 @@ var IG_USER = "sublimission_";
     function fit(el,mw,mh,base){ var w=st.clientWidth; if(!w) return; var f=w*base/100; el.style.fontSize=f+"px";
       var n=0; while(n++<40 && f>6 && (el.scrollWidth>w*mw/100+1 || (mh && el.scrollHeight>w*mh/100*1.19+1))){ f*=.94; el.style.fontSize=f+"px"; } }
     function up(){
-      var cam=S.mode==="camisa";
+      var cam=S.mode==="camisa"; waLink();
       N.textContent=($("pvNome").value.trim()||"NOME").toUpperCase();
       At.textContent=($("pvArte").value.trim()||"SUA ARTE AQUI").toUpperCase();
       var ig=$("pvIg").value.trim()||"@seuinstagram"; if(ig.charAt(0)!=="@") ig="@"+ig; I.textContent=ig.toUpperCase();
@@ -109,7 +109,7 @@ var IG_USER = "sublimission_";
       try{ localStorage.setItem("sm-previa",JSON.stringify({nome:n,arte:Ai.hidden?a:"",ig:g,cor:S.corNome,kimono:S.mode==="kimono"?S.kim:"",fonte:S.fonte,estilo:S.estilo})); }catch(_){}
       if(window.smTrack) smTrack("simulador_pedir",{modo:S.mode});
     });
-    /* ---- imagem para baixar / compartilhar ---- */
+    /* ---- imagem da arte (copiada para colar no WhatsApp) ---- */
     function load(src){ return new Promise(function(res,rej){ var i=new Image(); i.onload=function(){res(i)}; i.onerror=rej; i.src=src; }); }
     function render(){
       var W=900,H=1194,BAR=96,cam=S.mode==="camisa",Ly=LAY[S.mode];
@@ -150,19 +150,26 @@ var IG_USER = "sublimission_";
         return cv; });
     }
     function blobOf(cv){ return new Promise(function(res){ cv.toBlob(res,"image/png"); }); }
-    function dl(blob){ var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="meu-visual-sublimission.png"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); },4000); }
-    function busy(b,t,on){ b.disabled=on; if(on){ b.setAttribute("data-t",b.textContent); b.textContent=t; } else b.textContent=b.getAttribute("data-t")||b.textContent; }
-    $("pvDl").addEventListener("click",function(){ var b=this; busy(b,"Gerando...",true);
-      render().then(blobOf).then(function(bl){ dl(bl); if(window.smTrack) smTrack("simulador_baixar",{modo:S.mode}); }).catch(function(){ alert("Não foi possível gerar a imagem. Tente de novo."); }).then(function(){ busy(b,"",false); }); });
-    $("pvSh").addEventListener("click",function(){ var b=this; busy(b,"Gerando...",true);
-      var cam=S.mode==="camisa", nome=$("pvNome").value.trim();
-      var msg="Olá, Sublimission! Montei este visual no simulador"+(nome?" ("+nome+")":"")+" e quero pedir "+(cam?"uma camisa":"um kimono")+".";
-      render().then(blobOf).then(function(bl){
-        var f=new File([bl],"meu-visual-sublimission.png",{type:"image/png"});
-        if(navigator.canShare&&navigator.canShare({files:[f]})) return navigator.share({files:[f],text:msg}).catch(function(){});
-        dl(bl); var w=window.open("https://wa.me/5521995851494?text="+encodeURIComponent(msg+" Estou anexando a imagem do visual."),"_blank");
-        if(window.smTrack) smTrack("simulador_whatsapp",{modo:S.mode});
-      }).catch(function(){ alert("Não foi possível gerar a imagem. Tente de novo."); }).then(function(){ busy(b,"",false); }); });
+    function waLink(){
+      var cam=S.mode==="camisa", n=$("pvNome").value.trim(), a=$("pvArte").value.trim(), g=$("pvIg").value.trim(), logo=!Ai.hidden;
+      var L2=["Olá, Sublimission! Montei o meu pedido no simulador do site:","",
+        "*Produto:* "+(cam?"Camisa de treino personalizada":"Kimono, personalização completa"),
+        "*Cor "+(cam?"da camisa":"do kimono")+":* "+(cam?S.cam:S.kim),
+        "*Nome:* "+(n||"(sem nome)"),
+        "*Arte/equipe:* "+(logo?"vou enviar a minha logo":(a||"(sem texto)")),
+        "*Instagram:* "+(g?(g.charAt(0)==="@"?g:"@"+g):"(sem)"),
+        "*Fonte:* "+S.fonte+"  |  *Estilo:* "+S.estilo,
+        "*Cor da estampa:* "+S.corNome,
+        "*Linha sob o nome:* "+($("pvLine").checked?"sim":"não")+"  |  *Símbolo Sublimission:* "+($("pvMark").checked?"sim":"não"),
+        "*Valor:* "+(cam?"R$ 100,00":"R$ 170,00")+" + frete","","Vou colar aqui a imagem do visual."];
+      $("pvWa").href="https://wa.me/5521995851494?text="+encodeURIComponent(L2.join("\n"));
+    }
+    $("pvWa").addEventListener("click",function(){
+      var cp=$("pvCp"); cp.hidden=true;
+      try{ if(navigator.clipboard&&window.ClipboardItem){
+        navigator.clipboard.write([new ClipboardItem({"image/png":render().then(blobOf)})]).then(function(){ cp.hidden=false; }).catch(function(){}); } }catch(_){}
+      if(window.smTrack) smTrack("simulador_whatsapp",{modo:S.mode});
+    });
     window.addEventListener("resize",up);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(up);
     up();

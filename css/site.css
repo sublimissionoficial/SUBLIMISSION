@@ -793,3 +793,47 @@ footer>*{position:relative}
 /* foto do Richard no topo: enquadra do nome até o @ */
 .hphoto.richard img{height:auto;aspect-ratio:4/5;object-position:50% 17%}
 @media (max-width:640px){.hphoto.richard img{height:auto;aspect-ratio:4/5;object-position:50% 17%}}
+
+/* simulador em destaque + botão WhatsApp */
+.btn.wa{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;background:linear-gradient(135deg,#1fb157,#0d8a3f);box-shadow:0 10px 34px -10px rgba(31,177,87,.7)}
+.btn.wa svg{width:1.3em;height:1.3em;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round;flex:none}
+.pv-copy{background:rgba(31,177,87,.12);border:1px solid #1fb157;padding:.7rem .9rem;font-size:.9rem;color:#d7f5e2}
+.pv-f .tlink{justify-self:start}
+.sim-home{position:relative;padding-block:clamp(3rem,7vw,5.5rem);border-top:2px solid var(--blue)}
+.sim-home::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad);box-shadow:0 0 30px 6px rgba(44,116,255,.7)}
+.sim-home .sec-head .eyebrow{display:inline-block;padding:.3rem .8rem;background:var(--grad);color:#fff;letter-spacing:.14em}
+.sim-home .pv-stage{animation:glowp 3.2s ease-in-out infinite}
+@keyframes glowp{50%{box-shadow:0 0 90px -4px rgba(44,116,255,.95)}}
+@media (prefers-reduced-motion:reduce){.sim-home .pv-stage{animation:none}}
+
+/* ===== refinamento v2: hierarquia, respiro, toque e acessibilidade ===== */
+:root{--r:6px;--r-lg:10px;--sh:0 14px 34px -18px rgba(0,0,0,.85);--fg:#f2f6ff;--mut:#b4c0dd;--line:#22345f}
+html{scroll-padding-top:96px}
+body{line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{line-height:1.03;text-wrap:balance}
+p,li{text-wrap:pretty}
+.lead,.phead p,.sec-head p{max-width:62ch;line-height:1.65}
+section{padding-block:clamp(3.4rem,8vw,6.5rem)}
+.sec-head{margin-bottom:clamp(2rem,4vw,3.2rem)}
+.eyebrow{letter-spacing:.2em;font-size:.82rem}
+input,select,textarea{border-radius:var(--r);min-height:48px}
+textarea{min-height:110px}
+.pv-stage,.hphoto img,.fp img,.gal img,.lgrid img,.kit img,.av img,.pg img{border-radius:var(--r-lg)}
+.pf,.kit,.combo,.diff,.inf,.av,.avulso,.order,.care,.benef,.mbox,.pick{border-radius:var(--r-lg)}
+.pf,.kit,.combo,.diff,.av,.avulso{box-shadow:var(--sh)}
+.btn{min-height:50px}
+.btn.sm{min-height:46px}
+.sw{margin:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.menu a{min-height:50px;display:flex;align-items:center}
+.fnav a,.fbottom a{min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:640px){
+  body{font-size:1rem}
+  .cta,.ctas{flex-direction:column;align-items:stretch;gap:.9rem}
+  .cta .btn,.ctas .btn,.pv-f .btn.big{width:100%}
+  .cta .tlink{text-align:center;min-height:46px;display:flex;align-items:center;justify-content:center}
+  .phead{padding-block:2.2rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.phead h1,.hero h1,.sec-head h2{overflow-wrap:break-word;hyphens:auto}
+@media (max-width:640px){.phead h1{font-size:clamp(1.9rem,9vw,2.6rem)}}

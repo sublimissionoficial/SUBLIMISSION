@@ -18,6 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","url":"https://sublimissionoficial.github.io/SUBLIMISSION/","image":"https://sublimissionoficial.github.io/SUBLIMISSION/img/og-image.jpg","name":"Sublimission","description":"Sublimação e personalizados: kimonos de jiu-jitsu, camisas e uniformes de equipes.","telephone":"+5521995851494","areaServed":{"@type":"City","name":"Rio de Janeiro"},"address":{"@type":"PostalAddress","addressLocality":"Rio de Janeiro","addressRegion":"RJ","addressCountry":"BR"},"sameAs":["https://www.instagram.com/sublimission_/"],"priceRange":"R$45 - R$200","paymentAccepted":"Pix, cartão, dinheiro"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@900&family=Permanent+Marker&family=Russo+One&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800;900&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 </head>
@@ -42,12 +43,62 @@
     <div class="rv">
       <div class="eyebrow">Sublimação e personalizados · Rio de Janeiro</div>
       <h1><span>Seu kimono.</span><span class="grad">Sua identidade.</span></h1>
-      <p class="lead">Nome, logo e arte da sua equipe em alta definição, prontos em até 15 dias.</p>
-      <div class="cta"><a class="btn big" href="loja.html">Quero meu kimono</a><a class="tlink" href="personalizacao.html#precos">Ver preços →</a></div>
+      <p class="lead">Nome, logo e arte da sua equipe em alta definição, entregues em até 15 dias em todo o Rio de Janeiro.</p>
+      <div class="cta"><a class="btn big" href="#previa">Ver como fica o meu kimono</a><a class="tlink" href="loja.html">Ir para a loja →</a></div>
     </div>
     <figure class="hphoto richard rv" style="animation-delay:.15s"><img src="img/kimono-completo.jpg" alt="Kimono branco personalizado com o nome RICHARD, logo da Norte Flow e @ nas costas, feito pela Sublimission" width="800" height="1780" fetchpriority="high"><figcaption>Richard · Norte Flow</figcaption></figure>
   </div>
 </div>
+
+<section id="previa" class="sim sim-home"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">Novo · Simulador do seu kimono</div>
+    <h2>Veja o seu kimono <span class="grad">pronto em segundos</span></h2>
+    <p>Escolha o nome, a fonte e a cor e veja na hora como fica nas costas do kimono. É uma simulação; o acabamento final é ajustado pela nossa equipe.</p>
+  </div>
+  <div class="pv">
+    <div class="pv-wrap">
+      <span class="pv-badge">Prévia ao vivo</span>
+      <div class="pv-stage" id="pvStage">
+        <img id="pvK" loading="lazy" decoding="async" src="img/kimono-limpo.jpg" alt="Prévia do kimono, vista das costas" width="900" height="1194">
+        <img class="pv-m" id="pvM" src="img/sm-mark.png" alt="" width="300" height="206">
+        <div class="pv-t pv-n" id="pvN">NOME</div>
+        <div class="pv-l" id="pvL"></div>
+        <div class="pv-t pv-a" id="pvA"><span id="pvAt">SUA ARTE AQUI</span><img loading="lazy" decoding="async" id="pvAi" alt="" hidden></div>
+        <div class="pv-t pv-i" id="pvI">@SEUINSTAGRAM</div>
+      </div>
+    </div>
+    <form class="pv-f" id="pvF" novalidate>
+      <div class="pv-mode" role="tablist" aria-label="O que você quer simular"><button type="button" class="md on" role="tab" aria-selected="true" data-m="kimono">Kimono</button><button type="button" class="md" role="tab" aria-selected="false" data-m="camisa">Camisa de treino</button></div>
+      <div class="pv-s"><span class="pv-n1">1</span><div class="pv-g">
+        <label for="pvNome">Nome nas costas<input id="pvNome" maxlength="18" placeholder="Ex.: JOÃO VICTOR" autocomplete="off"></label>
+        <label for="pvArte">Equipe ou frase da arte<input id="pvArte" maxlength="30" placeholder="Ex.: SUA EQUIPE" autocomplete="off"></label>
+        <label for="pvIg">Seu Instagram na barra<input id="pvIg" maxlength="24" placeholder="Ex.: @seuinstagram" autocomplete="off"></label>
+      </div></div>
+      <div class="pv-s"><span class="pv-n1">2</span><div class="pv-g">
+        <div class="pv-c" id="pvKim"><span>Cor do kimono</span><div class="pv-st" role="radiogroup" aria-label="Cor do kimono"><button type="button" class="kc2 on" role="radio" aria-checked="true" data-k="branco" data-n="Branco" style="--c:#f4f4f4"><i></i>Branco</button><button type="button" class="kc2" role="radio" aria-checked="false" data-k="preto" data-n="Preto" style="--c:#15161a"><i></i>Preto</button><button type="button" class="kc2" role="radio" aria-checked="false" data-k="azul" data-n="Azul" style="--c:#1646b9"><i></i>Azul</button></div></div>
+        <div class="pv-c" id="pvCam" hidden><span>Cor da camisa</span><div class="pv-st" role="radiogroup" aria-label="Cor da camisa"><button type="button" class="cc2 on" role="radio" aria-checked="true" data-k="preto" data-n="Preto" data-col="#15161a" style="--c:#15161a"><i></i>Preto</button><button type="button" class="cc2" role="radio" aria-checked="false" data-k="branco" data-n="Branco" data-col="#f1f2f5" style="--c:#f1f2f5"><i></i>Branco</button><button type="button" class="cc2" role="radio" aria-checked="false" data-k="azul" data-n="Azul" data-col="#1646b9" style="--c:#1646b9"><i></i>Azul</button><button type="button" class="cc2" role="radio" aria-checked="false" data-k="cinza" data-n="Cinza" data-col="#7c828e" style="--c:#7c828e"><i></i>Cinza</button></div></div>
+        <div class="pv-c"><span>Fonte das letras</span><div class="pv-fonts" role="radiogroup" aria-label="Fonte das letras"><button type="button" class="fo on" role="radio" aria-checked="true" data-f="saira" data-ff="'Saira Condensed',sans-serif" data-fs="italic" data-fw="900" style="font-family:'Saira Condensed',sans-serif;font-style:italic;font-weight:900">Esportiva</button><button type="button" class="fo" role="radio" aria-checked="false" data-f="bebas" data-ff="'Bebas Neue',sans-serif" data-fs="normal" data-fw="400" style="font-family:'Bebas Neue',sans-serif;font-style:normal;font-weight:400">Clássica</button><button type="button" class="fo" role="radio" aria-checked="false" data-f="russo" data-ff="'Russo One',sans-serif" data-fs="normal" data-fw="400" style="font-family:'Russo One',sans-serif;font-style:normal;font-weight:400">Forte</button><button type="button" class="fo" role="radio" aria-checked="false" data-f="orbitron" data-ff="'Orbitron',sans-serif" data-fs="normal" data-fw="900" style="font-family:'Orbitron',sans-serif;font-style:normal;font-weight:900">Futurista</button><button type="button" class="fo" role="radio" aria-checked="false" data-f="marker" data-ff="'Permanent Marker',cursive" data-fs="normal" data-fw="400" style="font-family:'Permanent Marker',cursive;font-style:normal;font-weight:400">Street</button></div></div>
+        <div class="pv-c"><span>Estilo do nome</span><div class="pv-st" role="radiogroup" aria-label="Estilo do nome"><button type="button" class="stl on" role="radio" aria-checked="true" data-s="solid">Sólido</button><button type="button" class="stl" role="radio" aria-checked="false" data-s="outline">Contorno</button><button type="button" class="stl" role="radio" aria-checked="false" data-s="grad">Degradê</button></div></div>
+      </div></div>
+      <div class="pv-s"><span class="pv-n1">3</span><div class="pv-g">
+        <div class="pv-c"><span>Cor da estampa</span><div role="radiogroup" aria-label="Cor da estampa"><button type="button" class="sw on" role="radio" aria-checked="true" data-c="#0b0b0b" data-n="Preto" style="--c:#0b0b0b" aria-label="Preto"></button><button type="button" class="sw sw-w" role="radio" aria-checked="false" data-c="#f4f4f4" data-n="Branco" style="--c:#f4f4f4" aria-label="Branco"></button><button type="button" class="sw" role="radio" aria-checked="false" data-c="#1f4fd8" data-n="Azul" style="--c:#1f4fd8" aria-label="Azul"></button><button type="button" class="sw" role="radio" aria-checked="false" data-c="#c8102e" data-n="Vermelho" style="--c:#c8102e" aria-label="Vermelho"></button><button type="button" class="sw" role="radio" aria-checked="false" data-c="#0f8a43" data-n="Verde" style="--c:#0f8a43" aria-label="Verde"></button><button type="button" class="sw" role="radio" aria-checked="false" data-c="#d99a00" data-n="Dourado" style="--c:#d99a00" aria-label="Dourado"></button><button type="button" class="sw" role="radio" aria-checked="false" data-c="#6a1fd8" data-n="Roxo" style="--c:#6a1fd8" aria-label="Roxo"></button><button type="button" class="sw" role="radio" aria-checked="false" data-c="#e0560f" data-n="Laranja" style="--c:#e0560f" aria-label="Laranja"></button></div></div>
+        <div class="pv-tg"><label class="tg"><input type="checkbox" id="pvLine" checked><span>Linha sob o nome</span></label><label class="tg"><input type="checkbox" id="pvMark" checked><span>Símbolo Sublimission</span></label></div>
+      </div></div>
+      <div class="pv-s"><span class="pv-n1">4</span><div class="pv-g">
+        <div class="pv-up">
+          <label class="btn ghost sm" for="pvFile">Usar a minha logo (imagem)</label>
+          <input type="file" id="pvFile" accept="image/*" hidden>
+          <button type="button" class="clear" id="pvRm" hidden>Remover logo</button>
+        </div>
+      </div></div>
+      <a class="btn big wa" id="pvWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 00-7.7 13.6L3 21l4.5-1.2A9 9 0 1012 3z"/><path d="M8.8 8.6c.3 2.7 2.8 5.4 6 6.2l1.3-1.5-2-1-.9.8c-1-.4-1.9-1.3-2.3-2.3l.8-.9-1-2z"/></svg>Enviar meu pedido no WhatsApp</a>
+      <p class="pv-copy" id="pvCp" role="status" hidden>Arte copiada. Ao abrir a conversa, cole a imagem (segure no campo de mensagem e toque em Colar, ou Ctrl+V).</p>
+      <a class="tlink" id="pvAdd" href="loja.html#/produto/completa">Prefere comprar pela loja? Ver na loja →</a>
+      <p class="pv-note">O seu pedido já vai pronto na mensagem: modelo, cor, nome, fonte, estilo e valor. Sua logo só aparece aqui na prévia; depois você manda o arquivo (PNG vetorizado) pela conversa. <span id="pvPr">Personalização completa: R$ 170,00 + frete.</span></p>
+    </form>
+  </div>
+</div></section>
 
 <div class="ticker" aria-hidden="true"><div>
   <span>Sua marca</span><span>Sua história</span><span>Seu legado</span><span>Sua marca</span><span>Sua história</span><span>Seu legado</span>
@@ -61,11 +112,10 @@
   <div class="tr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Rio de Janeiro</b>atendemos toda a cidade</span></div>
 </div></div>
 
-<section class="simban"><div class="wrap"><a class="sb" href="personalizacao.html#previa"><span><b>Simule o seu kimono</b>Escolha nome, fonte, cor do kimono e veja como fica nas costas.</span><i class="btn">Experimentar agora</i></a></div></section>
 <section id="servicos"><div class="wrap">
   <div class="sec-head">
     <div class="eyebrow">O que fazemos</div>
-    <h2>Três jeitos de <span class="grad">vestir sua marca</span></h2>
+    <h2>Escolha como <span class="grad">vestir a sua marca</span></h2>
   </div>
   <div class="svc">
     <a href="personalizacao.html#precos" style="--img:url(../img/completo-costas.jpg)">
@@ -84,17 +134,17 @@
       <span class="go">Ver camisas →</span>
     </a>
   </div>
-<div class="ctas"><a class="btn big" href="loja.html">Ver kimonos na loja</a><a class="btn ghost" data-wa="Olá, Sublimission! Vim pelo site e gostaria de mais informações." href="#">Falar no WhatsApp</a></div></div></section>
+<div class="ctas"><a class="btn big" href="loja.html">Escolher o meu kimono</a><a class="btn ghost" data-wa="Olá, Sublimission! Vim pelo site e gostaria de mais informações." href="#">Falar com a equipe no WhatsApp</a></div></div></section>
 
 
-<div class="band"><section><div class="wrap"><div class="sec-head"><div class="eyebrow">Veja mais</div><h2>Tudo para <span class="grad">sua equipe</span></h2></div>
+<div class="band"><section><div class="wrap"><div class="sec-head"><div class="eyebrow">Veja mais</div><h2>Tudo para vestir <span class="grad">a sua equipe inteira</span></h2></div>
 <nav class="rl" aria-label="Mais páginas">
 <a href="personalizacao.html"><b>Personalização</b><span>Preços, prévia do nome no kimono e pedido para equipes.</span><i aria-hidden="true">→</i></a>
 <a href="produtos.html"><b>Produtos</b><span>Kimonos e camisas de treino com a sua arte.</span><i aria-hidden="true">→</i></a>
 <a href="informacoes.html"><b>Como funciona</b><span>Prazos, pagamento, garantia e dúvidas frequentes.</span><i aria-hidden="true">→</i></a>
 </nav>
 </div></div></section></div>
-<section class="fullph" aria-label="Portfólio"><a class="fp" href="portfolio.html"><img src="img/port-3.webp" alt="Aula de jiu-jitsu com alunos usando kimonos personalizados" width="900" height="600" loading="lazy" decoding="async"><div class="fpt"><div class="eyebrow">Portfólio</div><h2>Quem já veste, <span class="grad">aprova</span></h2><span class="btn">Ver portfólio</span></div></a></section>
+<section class="fullph" aria-label="Portfólio"><a class="fp" href="portfolio.html"><img src="img/port-3.webp" alt="Aula de jiu-jitsu com alunos usando kimonos personalizados" width="900" height="600" loading="lazy" decoding="async"><div class="fpt"><div class="eyebrow">Portfólio</div><h2>Quem já veste, <span class="grad">aprova</span></h2><span class="btn">Ver trabalhos reais</span></div></a></section>
 <section class="quote" aria-label="Frase"><div class="wrap">
   <svg class="qmark" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V19C0 8 6 1 17 0l2 5c-6 1.5-9 5-9.5 10H19v21zm27 0V19C27 8 33 1 44 0l2 5c-6 1.5-9 5-9.5 10H46v21z"/></svg>
   <blockquote><p>Ideias são sonhos que podem <span class="grad">mudar o mundo.</span></p><cite>Richard Bryan</cite></blockquote>

@@ -103,11 +103,11 @@ var IG_USER = "sublimission_";
       K.alt=cam?"Prévia da camisa de treino, vista das costas":"Prévia do kimono, vista das costas";
       applyBase(); up(); }); });
     $("pvFile").addEventListener("change",function(){ var f=this.files&&this.files[0]; if(!f||!/^image\//.test(f.type)) return;
-      var r=new FileReader(); r.onload=function(){ Ai.src=r.result; Ai.hidden=false; At.hidden=true; $("pvRm").hidden=false; up(); }; r.readAsDataURL(f); });
+      var r=new FileReader(); r.onload=function(){ Ai.src=r.result; Ai.hidden=false; At.hidden=false; $("pvRm").hidden=false; up(); }; r.readAsDataURL(f); });
     $("pvRm").addEventListener("click",function(){ Ai.hidden=true; Ai.removeAttribute("src"); At.hidden=false; $("pvRm").hidden=true; $("pvFile").value=""; up(); });
     $("pvAdd").addEventListener("click",function(){
       var n=$("pvNome").value.trim(), a=$("pvArte").value.trim(), g=$("pvIg").value.trim();
-      try{ localStorage.setItem("sm-previa",JSON.stringify({nome:n,arte:Ai.hidden?a:"",ig:g,cor:S.corNome,kimono:S.mode==="kimono"?S.kim:"",fonte:S.fonte,estilo:S.estilo})); }catch(_){}
+      try{ localStorage.setItem("sm-previa",JSON.stringify({nome:n,arte:a,ig:g,cor:S.corNome,kimono:S.mode==="kimono"?S.kim:"",fonte:S.fonte,estilo:S.estilo})); }catch(_){}
       if(window.smTrack) smTrack("simulador_pedir",{modo:S.mode});
     });
     /* ---- imagem da arte (copiada para colar no WhatsApp) ---- */
@@ -133,7 +133,8 @@ var IG_USER = "sublimission_";
         if(!L.hidden){ x.fillStyle=S.cor; x.fillRect(cx-W*.27,H*Ly.l,W*.54,W*.0055); }
         // arte
         var ay=H*Ly.a, aw=W*.66, ah=H*Ly.ah;
-        if(logo){ var sc=Math.min(aw/logo.width,ah/logo.height); x.drawImage(logo,cx-logo.width*sc/2,ay-logo.height*sc/2,logo.width*sc,logo.height*sc); }
+        if(logo){ var lh=ah*.72, sc=Math.min(aw/logo.width,lh/logo.height); x.drawImage(logo,cx-logo.width*sc/2,ay-ah/2+(lh-logo.height*sc)/2,logo.width*sc,logo.height*sc);
+          var tt=At.textContent; if(tt&&tt!=="SUA ARTE AQUI"){ var pf=fitW(tt,W*.07,aw); x.font=font(pf); x.fillStyle=S.cor; x.fillText(tt,cx,ay+ah*.36); } }
         else { var t=At.textContent, words=t.split(" "), fz=W*.15, lines;
           for(var k=0;k<40;k++){ x.font=font(fz); lines=[]; var cur="";
             words.forEach(function(w2){ var tt=cur?cur+" "+w2:w2; if(x.measureText(tt).width>aw&&cur){ lines.push(cur); cur=w2; } else cur=tt; }); lines.push(cur);
@@ -164,7 +165,7 @@ var IG_USER = "sublimission_";
         "*Produto:* "+(cam?"Camisa de treino personalizada":"Kimono, personalização completa"),
         "*Cor "+(cam?"da camisa":"do kimono")+":* "+(cam?S.cam:S.kim),
         "*Nome:* "+(n||"(sem nome)"),
-        "*Arte/equipe:* "+(logo?"vou enviar a minha logo":(a||"(sem texto)")),
+        "*Arte/equipe:* "+(a||"(sem texto)")+(logo?" + vou enviar a minha logo":""),
         "*Instagram:* "+(g?(g.charAt(0)==="@"?g:"@"+g):"(sem)"),
         "*Fonte:* "+S.fonte+"  |  *Estilo:* "+S.estilo,
         "*Cor da estampa:* "+S.corNome,

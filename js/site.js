@@ -69,7 +69,7 @@ var IG_USER = "sublimission_";
       st.style.setProperty("--pc",S.cor);
       st.setAttribute("data-m",S.mode);
       N.className="pv-t pv-n"+(S.sty==="solid"?"":" s-"+S.sty);
-      L.hidden=!$("pvLine").checked; M.hidden=!$("pvMark").checked;
+      L.hidden=!$("pvLine").checked; M.hidden=false;
       N.style.fontSize=""; I.style.fontSize=""; A.style.fontSize="";
       var w=st.clientWidth; if(!w) return;
       N.style.fontSize=(w*.11)+"px"; I.style.fontSize=(w*.062)+"px";
@@ -77,7 +77,7 @@ var IG_USER = "sublimission_";
       if(Ai.hidden){ A.style.fontSize=(w*.15)+"px"; var f=w*.15,n=0,ah=cam?.28:.27; while(n++<40&&f>6&&(At.scrollWidth>w*.66+1||At.offsetHeight>w*ah*1.19)){ f*=.94; A.style.fontSize=f+"px"; } }
     }
     ["pvNome","pvArte","pvIg"].forEach(function(id){ $(id).addEventListener("input",up); });
-    ["pvLine","pvMark"].forEach(function(id){ $(id).addEventListener("change",up); });
+    ["pvLine"].forEach(function(id){ $(id).addEventListener("change",up); });
     function radios(sel,fn){ document.querySelectorAll(sel).forEach(function(b){ b.addEventListener("click",function(){
       document.querySelectorAll(sel).forEach(function(o){ o.setAttribute("aria-checked", String(o===b)); }); fn(b); up(); }); }); }
     function autoCor(dark){ var sw=document.querySelectorAll(".sw");
@@ -143,7 +143,7 @@ var IG_USER = "sublimission_";
         // instagram
         var ig=I.textContent, p2=fitW(ig,W*.062,W*.62); x.font=font(p2); x.fillStyle=S.cor; x.fillText(ig,cx,H*Ly.i);
         x.globalCompositeOperation="source-over";
-        if(!M.hidden){ var mw=W*.066; x.drawImage(mark,cx-mw/2,H*Ly.m-mw*mark.height/mark.width/2,mw,mw*mark.height/mark.width); }
+        if(!M.hidden){ var mw=W*.045; x.drawImage(mark,cx-mw/2,H*Ly.m-mw*mark.height/mark.width/2,mw,mw*mark.height/mark.width); }
         // marca d'água diagonal (a imagem só serve para o pedido)
         x.save(); x.globalAlpha=1; x.translate(W/2,H/2); x.rotate(-28*Math.PI/180); x.textAlign="center"; x.textBaseline="middle";
         x.font="800 30px 'Saira Condensed',Arial Narrow,sans-serif"; x.lineWidth=1.2;
@@ -169,7 +169,7 @@ var IG_USER = "sublimission_";
         "*Instagram:* "+(g?(g.charAt(0)==="@"?g:"@"+g):"(sem)"),
         "*Fonte:* "+S.fonte+"  |  *Estilo:* "+S.estilo,
         "*Cor da estampa:* "+S.corNome,
-        "*Linha sob o nome:* "+($("pvLine").checked?"sim":"não")+"  |  *Símbolo Sublimission:* "+($("pvMark").checked?"sim":"não"),
+        "*Linha sob o nome:* "+($("pvLine").checked?"sim":"não")+"  |  *Símbolo Sublimission:* "+"sim",
         "*Valor:* "+(cam?"R$ 100,00":"R$ 170,00")+" + frete","","Ciente: a arte da prévia é de uso exclusivo da Sublimission."]; MSG=L2.join("\n");
       $("pvWa").href="https://wa.me/5521995851494?text="+encodeURIComponent(MSG+"\n\nVou colar aqui a imagem do visual.");
     }
@@ -181,7 +181,7 @@ var IG_USER = "sublimission_";
       return render().then(function(cv){
         var d={id:id,tipo:"Simulador",itens:cam?"Camisa de treino personalizada":"Kimono, personalização completa",total:cam?100:170,aConsultar:"não",
           cor:(cam?S.cam:S.kim),tamanho:"",arte:Ai.hidden?$("pvArte").value.trim():"logo enviada pelo cliente",nome:$("pvNome").value.trim(),
-          equipe:$("pvIg").value.trim(),obs:"Fonte: "+S.fonte+" | Estilo: "+S.estilo+" | Estampa: "+S.corNome+" | Linha: "+($("pvLine").checked?"sim":"não")+" | Símbolo: "+($("pvMark").checked?"sim":"não"),
+          equipe:$("pvIg").value.trim(),obs:"Fonte: "+S.fonte+" | Estilo: "+S.estilo+" | Estampa: "+S.corNome+" | Linha: "+($("pvLine").checked?"sim":"não")+" | Símbolo: "+"sim",
           mensagem:MSG,imagem:cv.toDataURL("image/jpeg",.9)};
         if(!Ai.hidden&&Ai.src&&Ai.src.length<3500000) d.logo=Ai.src;
         return withTimeout(fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}).then(function(r){ return r.json(); }),30000)

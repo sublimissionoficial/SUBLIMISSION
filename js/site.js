@@ -176,18 +176,37 @@ var IG_USER = "sublimission_";
     /* envio: guarda a arte no Drive (se o endereço estiver configurado) e coloca o link no texto do WhatsApp */
     var wa=$("pvWa"), waTxt=wa.innerHTML, sending=false;
     function withTimeout(p,ms){ return Promise.race([p,new Promise(function(_,rej){ setTimeout(function(){ rej(new Error("tempo")); },ms); })]); }
+    /* reduz a imagem antes de enviar: payload menor = Apps Script responde bem mais rápido no celular */
+    function shrink(img,maxW,type,q){
+      var sc=Math.min(1,maxW/img.width), c=document.createElement("canvas");
+      c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc);
+      var cx2=c.getContext("2d"); if(type==="image/jpeg"){ cx2.fillStyle="#fff"; cx2.fillRect(0,0,c.width,c.height); }
+      cx2.drawImage(img,0,0,c.width,c.height); return c.toDataURL(type,q);
+    }
+    function logoData(){
+      if(Ai.hidden||!Ai.src) return Promise.resolve("");
+      return load(Ai.src).then(function(img){
+        var png=shrink(img,900,"image/png");
+        return png.length<1500000?png:shrink(img,900,"image/jpeg",.85);
+      }).catch(function(){ return ""; });
+    }
     function upload(url){
       var cam=S.mode==="camisa", id="SIM-"+Date.now().toString(36).toUpperCase();
-      return render().then(function(cv){
+      return Promise.all([render(),logoData()]).then(function(rr){
         var d={id:id,tipo:"Simulador",itens:cam?"Camisa de treino personalizada":"Kimono, personalização completa",total:cam?100:170,aConsultar:"não",
           cor:(cam?S.cam:S.kim),tamanho:"",arte:Ai.hidden?$("pvArte").value.trim():"logo enviada pelo cliente",nome:$("pvNome").value.trim(),
           equipe:$("pvIg").value.trim(),obs:"Fonte: "+S.fonte+" | Estampa: "+S.corNome+" | Linha: "+($("pvLine").checked?"sim":"não")+" | Símbolo: "+"sim",
-          mensagem:MSG,imagem:cv.toDataURL("image/jpeg",.9)};
-        if(!Ai.hidden&&Ai.src&&Ai.src.length<3500000) d.logo=Ai.src;
-        return withTimeout(fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}).then(function(r){ return r.json(); }),30000)
+          mensagem:MSG,imagem:shrink(rr[0],720,"image/jpeg",.82)};
+        if(rr[1]) d.logo=rr[1];
+        return withTimeout(fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}).then(function(r){ return r.json(); }),15000)
           .then(function(r){ if(!r||!r.ok||!r.link) throw new Error("falha"); return {id:id,link:r.link,logo:r.logo||""}; });
       });
     }
+    /* acorda o Apps Script quando o simulador aparece na tela, para ele não estar "frio" no clique de enviar */
+    (function(){ var url=(window.SM&&SM.sheetUrl)||""; if(!url||!("IntersectionObserver" in window)) return;
+      var io2=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ io2.disconnect();
+        try{ fetch(url,{mode:"no-cors"}).catch(function(){}); }catch(_){} } },{threshold:.1});
+      io2.observe(st); })();
     wa.addEventListener("click",function(e){
       var cp=$("pvCp"); cp.hidden=true;
       if(window.smTrack) smTrack("simulador_whatsapp",{modo:S.mode});
@@ -198,6 +217,7 @@ var IG_USER = "sublimission_";
         return; }
       e.preventDefault(); if(sending) return; sending=true;
       var w=window.open("about:blank","_blank");   /* abre já no clique, para o navegador não bloquear */
+      try{ if(w) w.document.write('<meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:sans-serif;background:#050914;color:#eef3ff;display:grid;place-items:center;min-height:90vh;text-align:center;padding:24px"><p>Enviando a sua arte…<br><small>aguarde, o WhatsApp abre em seguida</small></p></body>'); }catch(_){}
       wa.classList.add("busy"); wa.textContent="Enviando a sua arte…";
       var base="https://wa.me/5521995851494?text=";
       function go(txt){ var u=base+encodeURIComponent(txt); if(w&&!w.closed) w.location.href=u; else window.location.href=u; }

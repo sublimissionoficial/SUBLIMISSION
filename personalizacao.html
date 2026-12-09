@@ -17,8 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800;900&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Russo+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800;900&family=Saira:wght@400;500;600&family=Bebas+Neue&family=Russo+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -52,25 +51,23 @@
         <img class="pv-m" id="pvM" src="img/sm-mark.png" alt="" width="300" height="206">
         <div class="pv-t pv-n" id="pvN">NOME</div>
         <div class="pv-l" id="pvL"></div>
-        <div class="pv-t pv-a" id="pvA"><span id="pvAt">SUA ARTE AQUI</span><img loading="lazy" decoding="async" id="pvAi" alt="" hidden></div>
+        <div class="pv-t pv-a" id="pvA"><span id="pvAt">SUA LOGO AQUI</span><img loading="lazy" decoding="async" id="pvAi" alt="" hidden></div>
         <div class="pv-t pv-i" id="pvI">@SEUINSTAGRAM</div>
         <div class="pv-wm" aria-hidden="true"></div>
       </div>
-      <dl class="pv-sum" id="pvSum" aria-live="polite"><div><dt>Produto</dt><dd id="sP">Kimono</dd></div><div><dt>Cor</dt><dd id="sC">Branco</dd></div><div><dt>Fonte</dt><dd id="sF">Esportiva</dd></div><div><dt>Estilo</dt><dd id="sS">Sólido</dd></div><div class="tot"><dt>Valor</dt><dd id="sV">R$ 170,00</dd></div></dl>
+      <dl class="pv-sum" id="pvSum" aria-live="polite"><div><dt>Produto</dt><dd id="sP">Kimono</dd></div><div><dt>Cor</dt><dd id="sC">Branco</dd></div><div><dt>Fonte</dt><dd id="sF">Esportiva</dd></div><div class="tot"><dt>Valor</dt><dd id="sV">R$ 170,00</dd></div></dl>
     </div>
     <form class="pv-f" id="pvF" novalidate>
       <div class="pv-mode" role="tablist" aria-label="O que você quer simular"><button type="button" class="md on" role="tab" aria-selected="true" data-m="kimono">Kimono</button><button type="button" class="md" role="tab" aria-selected="false" data-m="camisa">Camisa de treino</button></div>
       <div class="pv-s"><span class="pv-n1">1</span><div class="pv-g"><h3 class="pv-h">Seus dados</h3>
         <label for="pvNome">Nome nas costas<input id="pvNome" maxlength="18" placeholder="Ex.: JOÃO VICTOR" autocomplete="off"></label>
-        <label for="pvArte">Equipe ou frase da arte<input id="pvArte" maxlength="30" placeholder="Ex.: SUA EQUIPE" autocomplete="off"></label>
+        <label for="pvArte" hidden>Equipe ou frase da arte<input id="pvArte" maxlength="30" placeholder="Ex.: SUA EQUIPE" autocomplete="off"></label>
         <label for="pvIg">Seu Instagram na barra<input id="pvIg" maxlength="24" placeholder="Ex.: @seuinstagram" autocomplete="off"></label>
       </div></div>
       <div class="pv-s"><span class="pv-n1">2</span><div class="pv-g"><h3 class="pv-h">Visual do kimono</h3>
         <div class="pv-c" id="pvKim"><span>Cor do kimono</span><div class="pv-st" role="radiogroup" aria-label="Cor do kimono"><button type="button" class="kc2 on" role="radio" aria-checked="true" data-k="branco" data-n="Branco" style="--c:#f4f4f4"><i></i>Branco</button><button type="button" class="kc2" role="radio" aria-checked="false" data-k="preto" data-n="Preto" style="--c:#15161a"><i></i>Preto</button><button type="button" class="kc2" role="radio" aria-checked="false" data-k="azul" data-n="Azul" style="--c:#1646b9"><i></i>Azul</button></div></div>
         <div class="pv-c" id="pvCam" hidden><span>Cor da camisa</span><div class="pv-st" role="radiogroup" aria-label="Cor da camisa"><button type="button" class="cc2 on" role="radio" aria-checked="true" data-k="preto" data-n="Preto" data-col="#15161a" style="--c:#15161a"><i></i>Preto</button><button type="button" class="cc2" role="radio" aria-checked="false" data-k="branco" data-n="Branco" data-col="#f1f2f5" style="--c:#f1f2f5"><i></i>Branco</button><button type="button" class="cc2" role="radio" aria-checked="false" data-k="azul" data-n="Azul" data-col="#1646b9" style="--c:#1646b9"><i></i>Azul</button><button type="button" class="cc2" role="radio" aria-checked="false" data-k="cinza" data-n="Cinza" data-col="#7c828e" style="--c:#7c828e"><i></i>Cinza</button></div></div>
         <div class="pv-c"><span>Fonte das letras</span><div class="pv-fonts" role="radiogroup" aria-label="Fonte das letras"><button type="button" class="fo on" role="radio" aria-checked="true" data-f="saira" data-ff="'Saira Condensed',sans-serif" data-fs="italic" data-fw="900" style="font-family:'Saira Condensed',sans-serif;font-style:italic;font-weight:900">Esportiva</button><button type="button" class="fo" role="radio" aria-checked="false" data-f="bebas" data-ff="'Bebas Neue',sans-serif" data-fs="normal" data-fw="400" style="font-family:'Bebas Neue',sans-serif;font-style:normal;font-weight:400">Clássica</button><button type="button" class="fo" role="radio" aria-checked="false" data-f="russo" data-ff="'Russo One',sans-serif" data-fs="normal" data-fw="400" style="font-family:'Russo One',sans-serif;font-style:normal;font-weight:400">Forte</button></div></div>
-        <div class="pv-c pv-pre"><span>Sugestões prontas</span><div class="pv-st" role="group" aria-label="Sugestões de visual"><button type="button" class="pre" data-pre="classico"><b>Clássico</b><small>letra limpa e sólida</small></button><button type="button" class="pre" data-pre="moderno"><b>Moderno</b><small>itálico com contorno</small></button><button type="button" class="pre" data-pre="ousado"><b>Ousado</b><small>forte com degradê</small></button></div></div>
-        <div class="pv-c"><span>Estilo do nome</span><div class="pv-st" role="radiogroup" aria-label="Estilo do nome"><button type="button" class="stl on" role="radio" aria-checked="true" data-s="solid">Sólido</button><button type="button" class="stl" role="radio" aria-checked="false" data-s="outline">Contorno</button><button type="button" class="stl" role="radio" aria-checked="false" data-s="grad">Degradê</button></div></div>
       </div></div>
       <div class="pv-s"><span class="pv-n1">3</span><div class="pv-g"><h3 class="pv-h">Estampa e detalhes</h3>
         <div class="pv-c"><span>Cor da estampa</span><div role="radiogroup" aria-label="Cor da estampa"><button type="button" class="sw on" role="radio" aria-checked="true" data-c="#0b0b0b" data-n="Preto" style="--c:#0b0b0b" aria-label="Preto"></button><button type="button" class="sw sw-w" role="radio" aria-checked="false" data-c="#f4f4f4" data-n="Branco" style="--c:#f4f4f4" aria-label="Branco"></button><button type="button" class="sw" role="radio" aria-checked="false" data-c="#1f4fd8" data-n="Azul" style="--c:#1f4fd8" aria-label="Azul"></button><button type="button" class="sw" role="radio" aria-checked="false" data-c="#c8102e" data-n="Vermelho" style="--c:#c8102e" aria-label="Vermelho"></button><button type="button" class="sw" role="radio" aria-checked="false" data-c="#0f8a43" data-n="Verde" style="--c:#0f8a43" aria-label="Verde"></button><button type="button" class="sw" role="radio" aria-checked="false" data-c="#d99a00" data-n="Dourado" style="--c:#d99a00" aria-label="Dourado"></button><button type="button" class="sw" role="radio" aria-checked="false" data-c="#6a1fd8" data-n="Roxo" style="--c:#6a1fd8" aria-label="Roxo"></button><button type="button" class="sw" role="radio" aria-checked="false" data-c="#e0560f" data-n="Laranja" style="--c:#e0560f" aria-label="Laranja"></button></div></div>
@@ -84,13 +81,11 @@
         </div>
       </div></div>
       <a class="btn big wa" id="pvWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 00-7.7 13.6L3 21l4.5-1.2A9 9 0 1012 3z"/><path d="M8.8 8.6c.3 2.7 2.8 5.4 6 6.2l1.3-1.5-2-1-.9.8c-1-.4-1.9-1.3-2.3-2.3l.8-.9-1-2z"/></svg>Enviar meu pedido no WhatsApp</a>
-      <button type="button" class="btn ghost big" id="pvShare" hidden>Enviar com a imagem junto (escolher o contato)</button>
-      <p class="pv-hint" id="pvShareHint" hidden>No celular: abre a lista do aparelho, escolha o WhatsApp e depois o contato da Sublimission, (21) 99585-1494. A imagem vai junto com o texto, de uma vez.</p>
       <p class="pv-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span><b>Prévia protegida.</b> Esta imagem leva a marca d'água da Sublimission e vale somente para enviar o seu pedido a nós. Não pode ser usada em outros projetos ou com outro fornecedor.</span></p>
       <p class="pv-copy" id="pvCp" role="status" hidden>Arte copiada. Ao abrir a conversa, cole a imagem (segure no campo de mensagem e toque em Colar, ou Ctrl+V).</p>
       <ul class="pv-trust"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Você aprova a arte no WhatsApp antes de produzir</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Entrega em até 15 dias no Rio de Janeiro</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Acabamento ajustado pela nossa equipe</li></ul>
       <a class="tlink" id="pvAdd" href="loja.html#/produto/completa">Prefere comprar pela loja? Ver na loja →</a>
-      <p class="pv-note">O seu pedido já vai pronto na mensagem: modelo, cor, nome, fonte, estilo e valor. Sua logo só aparece aqui na prévia; depois você manda o arquivo (PNG vetorizado) pela conversa. <span id="pvPr">Personalização completa: R$ 170,00 + frete.</span></p>
+      <p class="pv-note">O seu pedido já vai pronto na mensagem: modelo, cor, nome, fonte e valor. Sua logo só aparece aqui na prévia; depois você manda o arquivo (PNG vetorizado) pela conversa. <span id="pvPr">Personalização completa: R$ 170,00 + frete.</span></p>
     </form>
   </div>
 </div></section>
@@ -105,8 +100,8 @@
     <span class="badge">★ Mais pedido</span>
     <h3>Personalização completa</h3>
     <div class="pics">
-      <figure><img src="img/kimono-modelo.jpg" alt="Kimono branco com nome, sua arte e @ do Instagram nas costas" loading="lazy"><figcaption>Costas</figcaption></figure>
-      <figure><img src="img/completo-frente.jpg" alt="Kimono personalizado, vista da frente" loading="lazy"><figcaption>Frente</figcaption></figure>
+      <figure><img width="900" height="1194" src="img/kimono-modelo.jpg" alt="Kimono branco com nome, sua arte e @ do Instagram nas costas" loading="lazy"><figcaption>Costas</figcaption></figure>
+      <figure><img width="528" height="732" src="img/completo-frente.jpg" alt="Kimono personalizado, vista da frente" loading="lazy"><figcaption>Frente</figcaption></figure>
     </div>
     <ul class="ticks"><li>Nome e logo da equipe</li><li>Arte em alta definição</li><li>Frente e costas</li></ul>
     <div class="artpick" role="radiogroup" aria-label="Como está a sua arte?">
@@ -123,7 +118,7 @@
   <article class="combo kitp">
     <span class="badge">Kit Padrão</span>
     <h3>Peito, costas e calça</h3>
-    <div class="pics one"><figure><img src="img/kit-padrao.jpg" alt="Kimono branco com a logo no peito, nas costas e na calça" loading="lazy"><figcaption>Logo no peito, nas costas e na calça</figcaption></figure></div>
+    <div class="pics one"><figure><img width="656" height="745" src="img/kit-padrao.jpg" alt="Kimono branco com a logo no peito, nas costas e na calça" loading="lazy"><figcaption>Logo no peito, nas costas e na calça</figcaption></figure></div>
     <ul class="ticks"><li>Logo no peito</li><li>Logo nas costas</li><li>Logo na calça</li></ul>
     <div class="foot"><div class="price grad"><small>R$</small>130,00<span class="frete">+ frete</span></div><a class="btn big" href="loja.html#/produto/kit">Ver e comprar</a></div>
   </article>
@@ -137,7 +132,7 @@
   </div>
   <div class="avs">
     <div class="sec-head" style="margin-top:3rem"><div class="eyebrow">Itens avulsos</div><h3 style="font-size:2.2rem">Escolha só a <span class="grad">posição</span> que precisar</h3></div>
-    <div class="avg"><article class="av"><img src="img/av-peito.jpg" alt="" loading="lazy"><h4>Logo no peito</h4><div class="price grad"><small>R$</small>45,00</div><a class="btn sm" href="loja.html#/produto/av-peito">Personalizar</a></article><article class="av"><img src="img/av-coxa.jpg" alt="" loading="lazy"><h4>Logo na calça (coxa)</h4><div class="price grad"><small>R$</small>45,00</div><a class="btn sm" href="loja.html#/produto/av-calca">Personalizar</a></article><article class="av"><img src="img/av-nome.jpg" alt="" loading="lazy"><h4>Nome nas costas</h4><div class="price grad"><small>R$</small>55,00</div><a class="btn sm" href="loja.html#/produto/av-nome">Personalizar</a></article><article class="av"><img src="img/av-barra.jpg" alt="" loading="lazy"><h4>Barra personalizada</h4><div class="price grad"><small>R$</small>55,00</div><a class="btn sm" href="loja.html#/produto/av-barra">Personalizar</a></article><article class="av"><img src="img/av-costas.jpg" alt="" loading="lazy"><h4>Logo nas costas</h4><div class="price grad"><small>R$</small>80,00</div><a class="btn sm" href="loja.html#/produto/av-costas">Personalizar</a></article></div>
+    <div class="avg"><article class="av"><img width="495" height="510" src="img/av-peito.jpg" alt="" loading="lazy"><h4>Logo no peito</h4><div class="price grad"><small>R$</small>45,00</div><a class="btn sm" href="loja.html#/produto/av-peito">Personalizar</a></article><article class="av"><img width="435" height="510" src="img/av-coxa.jpg" alt="" loading="lazy"><h4>Logo na calça (coxa)</h4><div class="price grad"><small>R$</small>45,00</div><a class="btn sm" href="loja.html#/produto/av-calca">Personalizar</a></article><article class="av"><img width="489" height="510" src="img/av-nome.jpg" alt="" loading="lazy"><h4>Nome nas costas</h4><div class="price grad"><small>R$</small>55,00</div><a class="btn sm" href="loja.html#/produto/av-nome">Personalizar</a></article><article class="av"><img width="465" height="510" src="img/av-barra.jpg" alt="" loading="lazy"><h4>Barra personalizada</h4><div class="price grad"><small>R$</small>55,00</div><a class="btn sm" href="loja.html#/produto/av-barra">Personalizar</a></article><article class="av"><img width="480" height="510" src="img/av-costas.jpg" alt="" loading="lazy"><h4>Logo nas costas</h4><div class="price grad"><small>R$</small>80,00</div><a class="btn sm" href="loja.html#/produto/av-costas">Personalizar</a></article></div>
     <p class="avn">Valores por item, mais frete. Pagamento em dinheiro, cartão ou Pix.</p>
   </div>
 </div></section></div>

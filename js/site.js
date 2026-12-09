@@ -60,17 +60,18 @@ var IG_USER = "sublimission_";
       return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg); }
     function fit(el,mw,mh,base){ var w=st.clientWidth; if(!w) return; var f=w*base/100; el.style.fontSize=f+"px";
       var n=0; while(n++<40 && f>6 && (el.scrollWidth>w*mw/100+1 || (mh && el.scrollHeight>w*mh/100*1.19+1))){ f*=.94; el.style.fontSize=f+"px"; } }
-    function fillSum(cam){ $("sP").textContent=cam?"Camisa de treino":"Kimono"; $("sC").textContent=cam?S.cam:S.kim; $("sF").textContent=S.fonte; $("sS").textContent=S.estilo; $("sV").textContent=cam?"R$ 100,00":"R$ 170,00"; }
+    function fillSum(cam){ $("sP").textContent=cam?"Camisa de treino":"Kimono"; $("sC").textContent=cam?S.cam:S.kim; $("sF").textContent=S.fonte; $("sV").textContent=cam?"R$ 100,00":"R$ 170,00"; }
     function up(){
       var cam=S.mode==="camisa"; waLink(); fillSum(cam);
       N.textContent=($("pvNome").value.trim()||"NOME").toUpperCase();
-      At.textContent=($("pvArte").value.trim()||"SUA ARTE AQUI").toUpperCase();
+      At.textContent=($("pvArte").value.trim()||"SUA LOGO AQUI").toUpperCase();
       var ig=$("pvIg").value.trim()||"@seuinstagram"; if(ig.charAt(0)!=="@") ig="@"+ig; I.textContent=ig.toUpperCase();
       st.style.setProperty("--pc",S.cor);
       st.setAttribute("data-m",S.mode);
       N.className="pv-t pv-n"+(S.sty==="solid"?"":" s-"+S.sty);
       L.hidden=!$("pvLine").checked; M.hidden=false;
       N.style.fontSize=""; I.style.fontSize=""; A.style.fontSize="";
+      At.style.display=!Ai.hidden?"none":"";
       var w=st.clientWidth; if(!w) return;
       N.style.fontSize=(w*.11)+"px"; I.style.fontSize=(w*.062)+"px";
       fit(N,52,0,11); fit(I,62,0,6.2);
@@ -90,8 +91,7 @@ var IG_USER = "sublimission_";
     radios(".kc2",function(b){ S.kim=b.getAttribute("data-n"); S.kk=b.getAttribute("data-k"); applyBase(); });
     radios(".cc2",function(b){ S.cam=b.getAttribute("data-n"); S.ck=b.getAttribute("data-k"); S.ccol=b.getAttribute("data-col"); applyBase(); });
     radios(".sw",function(b){ S.cor=b.getAttribute("data-c"); S.corNome=b.getAttribute("data-n"); });
-    radios(".stl",function(b){ S.sty=b.getAttribute("data-s"); S.estilo=b.textContent; });
-    radios(".fo",function(b){ S.fonte=b.textContent; S.ff=b.getAttribute("data-ff"); S.fs=b.getAttribute("data-fs"); S.fw=b.getAttribute("data-fw");
+        radios(".fo",function(b){ S.fonte=b.textContent; S.ff=b.getAttribute("data-ff"); S.fs=b.getAttribute("data-fs"); S.fw=b.getAttribute("data-fw");
       st.style.setProperty("--pf",S.ff); st.style.setProperty("--pi",S.fs); st.style.setProperty("--pw",S.fw);
       if(document.fonts&&document.fonts.load){ document.fonts.load(S.fw+" 40px "+S.ff.split(",")[0]).then(up); } });
     document.querySelectorAll(".md").forEach(function(b){ b.addEventListener("click",function(){
@@ -132,9 +132,9 @@ var IG_USER = "sublimission_";
         else { x.fillStyle=S.cor; x.fillText(nome,cx,H*Ly.n); }
         if(!L.hidden){ x.fillStyle=S.cor; x.fillRect(cx-W*.27,H*Ly.l,W*.54,W*.0055); }
         // arte
-        var ay=H*Ly.a, aw=W*.66, ah=H*Ly.ah;
+        var ay=H*Ly.a, aw=W*.66, ah=H*Ly.ah, ah0=ah; if(logo){ aw=W*.76; ah=ah*1.22; }
         if(logo){ var lh=ah*.72, sc=Math.min(aw/logo.width,lh/logo.height); x.drawImage(logo,cx-logo.width*sc/2,ay-ah/2+(lh-logo.height*sc)/2,logo.width*sc,logo.height*sc);
-          var tt=At.textContent; if(tt&&tt!=="SUA ARTE AQUI"){ var pf=fitW(tt,W*.07,aw); x.font=font(pf); x.fillStyle=S.cor; x.fillText(tt,cx,ay+ah*.36); } }
+          var tt=At.textContent; if(tt&&tt!=="SUA LOGO AQUI"){ var pf=fitW(tt,W*.07,aw); x.font=font(pf); x.fillStyle=S.cor; x.fillText(tt,cx,ay+ah0*.36+(ah-ah0)*.5); } }
         else { var t=At.textContent, words=t.split(" "), fz=W*.15, lines;
           for(var k=0;k<40;k++){ x.font=font(fz); lines=[]; var cur="";
             words.forEach(function(w2){ var tt=cur?cur+" "+w2:w2; if(x.measureText(tt).width>aw&&cur){ lines.push(cur); cur=w2; } else cur=tt; }); lines.push(cur);
@@ -165,9 +165,9 @@ var IG_USER = "sublimission_";
         "*Produto:* "+(cam?"Camisa de treino personalizada":"Kimono, personalização completa"),
         "*Cor "+(cam?"da camisa":"do kimono")+":* "+(cam?S.cam:S.kim),
         "*Nome:* "+(n||"(sem nome)"),
-        "*Arte/equipe:* "+(a||"(sem texto)")+(logo?" + vou enviar a minha logo":""),
+        "*Arte:* "+(logo?"vou enviar a minha logo":(a||"(a combinar)")),
         "*Instagram:* "+(g?(g.charAt(0)==="@"?g:"@"+g):"(sem)"),
-        "*Fonte:* "+S.fonte+"  |  *Estilo:* "+S.estilo,
+        "*Fonte:* "+S.fonte,
         "*Cor da estampa:* "+S.corNome,
         "*Linha sob o nome:* "+($("pvLine").checked?"sim":"não")+"  |  *Símbolo Sublimission:* "+"sim",
         "*Valor:* "+(cam?"R$ 100,00":"R$ 170,00")+" + frete","","Ciente: a arte da prévia é de uso exclusivo da Sublimission."]; MSG=L2.join("\n");
@@ -181,7 +181,7 @@ var IG_USER = "sublimission_";
       return render().then(function(cv){
         var d={id:id,tipo:"Simulador",itens:cam?"Camisa de treino personalizada":"Kimono, personalização completa",total:cam?100:170,aConsultar:"não",
           cor:(cam?S.cam:S.kim),tamanho:"",arte:Ai.hidden?$("pvArte").value.trim():"logo enviada pelo cliente",nome:$("pvNome").value.trim(),
-          equipe:$("pvIg").value.trim(),obs:"Fonte: "+S.fonte+" | Estilo: "+S.estilo+" | Estampa: "+S.corNome+" | Linha: "+($("pvLine").checked?"sim":"não")+" | Símbolo: "+"sim",
+          equipe:$("pvIg").value.trim(),obs:"Fonte: "+S.fonte+" | Estampa: "+S.corNome+" | Linha: "+($("pvLine").checked?"sim":"não")+" | Símbolo: "+"sim",
           mensagem:MSG,imagem:cv.toDataURL("image/jpeg",.9)};
         if(!Ai.hidden&&Ai.src&&Ai.src.length<3500000) d.logo=Ai.src;
         return withTimeout(fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}).then(function(r){ return r.json(); }),30000)
@@ -213,28 +213,7 @@ var IG_USER = "sublimission_";
     ["contextmenu","dragstart","selectstart"].forEach(function(ev){ pw.addEventListener(ev,function(e){ e.preventDefault(); }); });
     document.querySelectorAll(".pv-wrap img").forEach(function(im){ im.setAttribute("draggable","false"); });
     /* celular: compartilhar imagem + texto juntos (folha de compartilhamento do aparelho) */
-    var sh=$("pvShare");
-    function mkFile(){ return render().then(blobOf).then(function(b){ return new File([b],"pedido-sublimission.png",{type:"image/png"}); }); }
-    try{ var t0=new File([new Blob(["x"],{type:"image/png"})],"t.png",{type:"image/png"});
-      if(navigator.canShare&&navigator.canShare({files:[t0]})){ sh.hidden=false; $("pvShareHint").hidden=false; } }catch(_){}
-    function warm(){ if(sh.hidden) return; clearTimeout(tmr); cache=null; tmr=setTimeout(function(){ mkFile().then(function(f){ cache=f; }).catch(function(){}); },500); }
-    sh.addEventListener("click",function(){
-      var go=function(f){ navigator.share({files:[f],text:MSG+"\n\nSegue a imagem do visual."}).catch(function(e){ if(e&&e.name!=="AbortError") window.open($("pvWa").href,"_blank"); }); };
-      if(window.smTrack) smTrack("simulador_compartilhar",{modo:S.mode});
-      if(cache) go(cache); else mkFile().then(go);
-    });
-    ["input","change","click"].forEach(function(ev){ $("pvF").addEventListener(ev,warm); });
-    warm();
 
-    /* sugestões prontas: aplicam fonte, estilo e cor da estampa combinando com a cor da peça */
-    document.querySelectorAll(".pre").forEach(function(b){ b.addEventListener("click",function(){
-      var dark=(S.mode==="camisa"?S.ck:S.kk)!=="branco", p=b.getAttribute("data-pre");
-      var cfg={classico:{f:"bebas",s:"solid",c:dark?"Branco":"Preto"},moderno:{f:"saira",s:"outline",c:dark?"Branco":"Azul"},ousado:{f:"russo",s:"grad",c:dark?"Dourado":"Vermelho"}}[p];
-      var pick=function(sel){ var el=document.querySelector(sel); if(el) el.click(); };
-      pick('.fo[data-f="'+cfg.f+'"]'); pick('.stl[data-s="'+cfg.s+'"]'); pick('.sw[data-n="'+cfg.c+'"]');
-      document.querySelectorAll(".pre").forEach(function(x){ x.classList.toggle("on",x===b); });
-    }); });
-    document.querySelectorAll(".fo,.stl,.sw").forEach(function(b){ b.addEventListener("click",function(e){ if(e.isTrusted) document.querySelectorAll(".pre").forEach(function(x){ x.classList.remove("on"); }); }); });
     window.addEventListener("resize",up);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(up);
     up();

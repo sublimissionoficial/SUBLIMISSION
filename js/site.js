@@ -132,8 +132,8 @@ var IG_USER = "sublimission_";
         else { x.fillStyle=S.cor; x.fillText(nome,cx,H*Ly.n); }
         if(!L.hidden){ x.fillStyle=S.cor; x.fillRect(cx-W*.27,H*Ly.l,W*.54,W*.0055); }
         // arte
-        var ay=H*Ly.a, aw=W*.66, ah=H*Ly.ah, ah0=ah; if(logo){ aw=W*.76; ah=ah*1.22; }
-        if(logo){ var lh=ah*.72, sc=Math.min(aw/logo.width,lh/logo.height); x.drawImage(logo,cx-logo.width*sc/2,ay-ah/2+(lh-logo.height*sc)/2,logo.width*sc,logo.height*sc);
+        var ay=H*Ly.a, aw=W*.66, ah=H*Ly.ah, ah0=ah; if(logo){ if(cam){ aw=W*.76; ah=ah*1.22; } else { ay=H*.43; aw=W*.84; ah=ah*1.45; } }
+        if(logo){ var lh=ah*(cam?.72:.80), sc=Math.min(aw/logo.width,lh/logo.height); x.drawImage(logo,cx-logo.width*sc/2,ay-ah/2+(lh-logo.height*sc)/2,logo.width*sc,logo.height*sc);
           var tt=At.textContent; if(tt&&tt!=="SUA LOGO AQUI"){ var pf=fitW(tt,W*.07,aw); x.font=font(pf); x.fillStyle=S.cor; x.fillText(tt,cx,ay+ah0*.36+(ah-ah0)*.5); } }
         else { var t=At.textContent, words=t.split(" "), fz=W*.15, lines;
           for(var k=0;k<40;k++){ x.font=font(fz); lines=[]; var cur="";

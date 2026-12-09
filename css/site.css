@@ -941,12 +941,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 :where(img[height]){height:auto}
 
 /* logo do cliente maior nas costas */
-.pv-a:has(img:not([hidden])){top:32%;width:76%;height:33%}
-.pv-stage[data-m="camisa"] .pv-a:has(img:not([hidden])){top:49%;height:34%}
+.pv-a:has(img:not([hidden])){top:39%;width:82%;height:38%}
+.pv-stage[data-m="camisa"] .pv-a:has(img:not([hidden])){top:49%;width:72%;height:34%}
 .pv-a img{max-height:78%}
 .pv-a:has(img:not([hidden])) span{font-size:.4em;line-height:1}
-.pv-a:has(img:not([hidden])){width:72%}
+.pv-a:has(img:not([hidden])){width:82%}
 .pv-a img{max-width:100%;max-height:25cqw}
 .pv-stage[data-m="camisa"] .pv-a img{max-height:27cqw}
 .pv-a img{max-height:31cqw}.pv-stage[data-m="camisa"] .pv-a img{max-height:33cqw}
-.pv-a img{max-height:28cqw}.pv-stage[data-m="camisa"] .pv-a img{max-height:30cqw}
+.pv-a img{max-height:40cqw}.pv-stage[data-m="camisa"] .pv-a img{max-height:30cqw}

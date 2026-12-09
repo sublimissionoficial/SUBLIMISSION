@@ -34,7 +34,7 @@
     var list=P.filter(function(p){ return cat==="todos"||p.categoria===cat; });
     $("grid").innerHTML=list.map(function(p,i){
       return '<article class="prod'+(p.destaque?' best':'')+'" data-go="'+p.id+'">'+
-        ((p.destaque||p.selo)?'<span class="ribbon">'+esc(p.destaque||p.selo)+'</span>':'')+
+        ((p.destaque||p.selo)?'<span class="ribbon">'+esc(p.destaque||p.selo)+'</span>':'')+(p.real?'<span class="real real-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Cliente real</span>':'')+
         '<a class="stage" href="#/produto/'+p.id+'" aria-label="Ver '+esc(p.nome)+'"><img src="'+p.imagens[0]+'" alt="'+esc(p.nome)+'" width="400" height="500"'+(i>1?' loading="lazy"':'')+' decoding="async"></a>'+
         '<div class="pb"><h3><a href="#/produto/'+p.id+'">'+esc(p.nome)+'</a></h3><p>'+esc(p.resumo)+'</p>'+
         '<div class="row"><span class="price"><small>R$</small>'+(p.preco==null?'Consultar':p.preco.toLocaleString('pt-BR',{minimumFractionDigits:2}))+'<em>+ frete</em></span><a class="btn sm" href="#/produto/'+p.id+'">Comprar</a></div></div></article>';
@@ -48,7 +48,7 @@
     cur=p; st={tam:"",cor:"",nome:"",arte:"pronta",obs:"",qty:1,outra:false};
     var o=p.opcoes||{}, h="";
     h+='<nav class="crumbs" aria-label="Navegação"><a href="index.html">Início</a> <span>/</span> <a href="#/">Loja</a> <span>/</span> <b>'+esc(p.nome)+'</b></nav>';
-    h+='<div class="pg"><div><div class="gm"><img id="gmain" src="'+p.imagens[0]+'" alt="'+esc(p.nome)+'"></div>';
+    h+='<div class="pg"><div><div class="gm">'+(p.real?'<span class="real real-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Cliente real</span>':'')+'<img id="gmain" data-zoom src="'+p.imagens[0]+'" alt="'+esc(p.nome)+'"></div>';
     if(p.imagens.length>1) h+='<div class="gth">'+p.imagens.map(function(s,i){return '<button type="button" data-img="'+s+'" aria-label="Foto '+(i+1)+'"'+(i===0?' aria-current="true"':'')+'><img src="'+s+'" alt="" loading="lazy"></button>';}).join("")+'</div>';
     h+='</div><div class="pi"><h1>'+esc(p.nome)+'</h1><div class="price">'+price(p)+'<span class="frete">+ frete</span></div><p class="desc">'+esc(p.descricao)+'</p>';
     if(o.kimono){

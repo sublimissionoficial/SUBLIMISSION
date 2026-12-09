@@ -54,8 +54,6 @@ var IG_USER = "sublimission_";
     var st=$("pvStage"); if(!st) return;
     var N=$("pvN"),A=$("pvA"),At=$("pvAt"),Ai=$("pvAi"),I=$("pvI"),L=$("pvL"),M=$("pvM"),K=$("pvK");
     var S={mode:"kimono",cor:"#0b0b0b",corNome:"Preto",fonte:"Esportiva",ff:"'Saira Condensed',sans-serif",fs:"italic",fw:"900",estilo:"Sólido",sty:"solid",kim:"Branco",kk:"branco",cam:"Preto",ck:"preto",ccol:"#15161a"};
-    var simStarted=false;
-    function simStart(){ if(simStarted) return; simStarted=true; if(window.smTrack) smTrack("simulador_inicio",{modo:S.mode,pagina:location.pathname}); }
     var LAY={kimono:{n:.166,l:.214,a:.35,ah:.27,i:.789,m:.117},camisa:{n:.29,l:.345,a:.52,ah:.28,i:.8,m:.225}};
     function shirtUri(c){ var d="M335 150 Q450 205 565 150 L735 205 L875 360 L760 470 L725 430 L738 1080 L162 1080 L175 430 L140 470 L25 360 L165 205 Z";
       var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1194"><defs><linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-opacity=".42"/><stop offset=".24" stop-opacity="0"/><stop offset=".76" stop-opacity="0"/><stop offset="1" stop-opacity=".42"/></linearGradient><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs><rect width="900" height="1194" fill="#050914"/><path d="'+d+'" fill="'+c+'"/><path d="'+d+'" fill="url(#s)"/><path d="'+d+'" fill="url(#v)"/><path d="M322 140 Q450 222 578 140 L566 164 Q450 240 334 164 Z" fill="#000" fill-opacity=".38"/><path d="M735 205 Q752 330 725 430 M165 205 Q148 330 175 430" stroke="#000" stroke-opacity=".28" stroke-width="3" fill="none"/><path d="M178 1056 H722" stroke="#000" stroke-opacity=".3" stroke-width="3" stroke-dasharray="10 7"/></svg>';
@@ -192,7 +190,7 @@ var IG_USER = "sublimission_";
     }
     wa.addEventListener("click",function(e){
       var cp=$("pvCp"); cp.hidden=true;
-      if(window.smTrack){ smTrack("simulador_whatsapp",{modo:S.mode}); smTrack("pedido_enviado",{origem:"simulador",modo:S.mode,valor:S.mode==="camisa"?100:170,currency:"BRL"}); }
+      if(window.smTrack) smTrack("simulador_whatsapp",{modo:S.mode});
       var url=(window.SM&&SM.sheetUrl)||"";
       if(!url){   /* sem Drive configurado: texto + imagem copiada para colar */
         try{ if(navigator.clipboard&&window.ClipboardItem){
@@ -222,11 +220,21 @@ var IG_USER = "sublimission_";
     function warm(){ if(sh.hidden) return; clearTimeout(tmr); cache=null; tmr=setTimeout(function(){ mkFile().then(function(f){ cache=f; }).catch(function(){}); },500); }
     sh.addEventListener("click",function(){
       var go=function(f){ navigator.share({files:[f],text:MSG+"\n\nSegue a imagem do visual."}).catch(function(e){ if(e&&e.name!=="AbortError") window.open($("pvWa").href,"_blank"); }); };
-      if(window.smTrack){ smTrack("simulador_compartilhar",{modo:S.mode}); smTrack("pedido_enviado",{origem:"simulador_compartilhar",modo:S.mode,valor:S.mode==="camisa"?100:170,currency:"BRL"}); }
+      if(window.smTrack) smTrack("simulador_compartilhar",{modo:S.mode});
       if(cache) go(cache); else mkFile().then(go);
     });
-    ["input","change","click"].forEach(function(ev){ $("pvF").addEventListener(ev,function(e){ if(!(e.target.closest&&e.target.closest("#pvWa,#pvShare,#pvAdd"))) simStart(); warm(); }); });
+    ["input","change","click"].forEach(function(ev){ $("pvF").addEventListener(ev,warm); });
     warm();
+
+    /* sugestões prontas: aplicam fonte, estilo e cor da estampa combinando com a cor da peça */
+    document.querySelectorAll(".pre").forEach(function(b){ b.addEventListener("click",function(){
+      var dark=(S.mode==="camisa"?S.ck:S.kk)!=="branco", p=b.getAttribute("data-pre");
+      var cfg={classico:{f:"bebas",s:"solid",c:dark?"Branco":"Preto"},moderno:{f:"saira",s:"outline",c:dark?"Branco":"Azul"},ousado:{f:"russo",s:"grad",c:dark?"Dourado":"Vermelho"}}[p];
+      var pick=function(sel){ var el=document.querySelector(sel); if(el) el.click(); };
+      pick('.fo[data-f="'+cfg.f+'"]'); pick('.stl[data-s="'+cfg.s+'"]'); pick('.sw[data-n="'+cfg.c+'"]');
+      document.querySelectorAll(".pre").forEach(function(x){ x.classList.toggle("on",x===b); });
+    }); });
+    document.querySelectorAll(".fo,.stl,.sw").forEach(function(b){ b.addEventListener("click",function(e){ if(e.isTrusted) document.querySelectorAll(".pre").forEach(function(x){ x.classList.remove("on"); }); }); });
     window.addEventListener("resize",up);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(up);
     up();
@@ -264,7 +272,6 @@ var IG_USER = "sublimission_";
     $("eMais").addEventListener("click",function(){ $("eQtd").value=Math.min(999,q()+1); r(); });
     $("eSend").addEventListener("click",function(e){ if(this.getAttribute("aria-disabled")==="true"){ e.preventDefault(); return; }
       var m=msg(), arte=f.querySelector('input[name="eArte"]:checked');
-      if(window.smTrack) smTrack("pedido_enviado",{origem:"equipe",valor:m.tot||0,currency:"BRL",quantidade:q()});
       logOrder({tipo:"Equipe",itens:m.opt.textContent+" x"+q(),total:m.tot===null?"":m.tot,aConsultar:m.tot===null?"sim":"não",cor:needCor()?$("eCor").value:"",tamanho:"",arte:arte.value,nome:$("eRe").value.trim(),equipe:$("eEq").value.trim(),obs:($("eData").value?"Data desejada: "+$("eData").value+". ":"")+($("eLista").value.trim()?"Lista: "+$("eLista").value.trim()+". ":"")+$("eObs").value.trim(),mensagem:m.t});
     });
     f.addEventListener("submit",function(e){ e.preventDefault(); });
@@ -282,7 +289,8 @@ var IG_USER = "sublimission_";
 
 })();
 
-(function(){var lb=document.getElementById("lb");if(!lb)return;var im=lb.querySelector("img");
-document.addEventListener("click",function(e){var b=e.target.closest(".pbtn");if(b){im.src=b.getAttribute("data-full");lb.hidden=false;return;}
-if(e.target.closest(".lbx")||e.target===lb)lb.hidden=true;});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.hidden=true;});})();
+/* atalho para o simulador: aparece depois de rolar e some quando o simulador está na tela */
+(function(){var f=document.getElementById("simFab"),s=document.getElementById("previa");if(!f||!s)return;var vis=false;
+function upd(){ f.hidden=!(window.scrollY>600&&!vis); }
+if("IntersectionObserver" in window) new IntersectionObserver(function(es){ vis=es[0].isIntersecting; upd(); },{threshold:.08}).observe(s);
+window.addEventListener("scroll",upd,{passive:true}); upd();})();

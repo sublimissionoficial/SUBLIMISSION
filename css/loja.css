@@ -87,6 +87,12 @@ body{padding-inline:max(16px,env(safe-area-inset-left,0px))}
   nav a.l{display:none}
   .tico.wa{display:none}
 }
-@media (min-width:700px){
-  nav a.l{display:inline}
-}
+
+/* galeria do produto: foto cheia e enquadrada, zoom abre a imagem inteira */
+.pg .gm img{aspect-ratio:4/5;max-height:none;width:100%;object-fit:cover;object-position:50% 14%;display:block}
+.gth button{border-radius:var(--r);overflow:hidden}
+.gth img{aspect-ratio:1;object-fit:cover;object-position:50% 14%}
+.pg>*,.gm,.gth{min-width:0}
+.gth{overflow-x:auto}
+.pg .gm img{max-width:100%}
+@media (max-width:900px){.pg{grid-template-columns:minmax(0,1fr)}.kc-opts{flex-wrap:wrap}}

@@ -950,3 +950,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .pv-stage[data-m="camisa"] .pv-a img{max-height:27cqw}
 .pv-a img{max-height:31cqw}.pv-stage[data-m="camisa"] .pv-a img{max-height:33cqw}
 .pv-a img{max-height:40cqw}.pv-stage[data-m="camisa"] .pv-a img{max-height:30cqw}
+
+/* faixa de segurança antes do rodapé */
+.gar{padding-block:clamp(2.5rem,6vw,4.5rem);background:linear-gradient(180deg,transparent,rgba(11,26,69,.35));border-top:1px solid var(--line)}
+.gar-g{list-style:none;margin:0 0 1.6rem;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.gar-g li{display:grid;gap:.4rem;align-content:start;padding:1.2rem;border:1px solid var(--line);border-radius:var(--r-lg);background:rgba(255,255,255,.03)}
+.gar-g svg{width:30px;height:30px;fill:none;stroke:#5aa0ff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gar-g b{font-size:1.05rem}
+.gar-g p{margin:0;color:var(--mut);font-size:.92rem;line-height:1.45}
+@media(max-width:900px){.gar-g{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.gar-g{grid-template-columns:1fr}}

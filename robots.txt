@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sublimissionoficial.github.io/SUBLIMISSION/sitemap.xml
+Sitemap: https://sublimission.com.br/sitemap.xml

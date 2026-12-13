@@ -742,6 +742,7 @@ footer>*{position:relative}
   .pv-wrap{position:sticky;top:100px;align-self:start}
 }
 /* simulador: cor do kimono */
+.pv-stage[data-m="kimono"][data-k="preto"]>img#pvK{filter:brightness(.48) saturate(.35) contrast(1.08)}
 .pv-stage[data-k="preto"] .pv-t,.pv-stage[data-k="azul"] .pv-t,.pv-stage[data-k="preto"] .pv-a img,.pv-stage[data-k="azul"] .pv-a img{mix-blend-mode:normal}
 .pv-stage[data-k="preto"] .pv-l,.pv-stage[data-k="azul"] .pv-l{mix-blend-mode:normal}
 .kc2{display:inline-flex;align-items:center;gap:.6rem;padding:.6rem 1rem;background:#060a14;color:var(--fg);border:2px solid var(--line);font-family:var(--display);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:1rem;cursor:pointer;min-height:44px}

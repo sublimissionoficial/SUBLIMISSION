@@ -96,3 +96,16 @@ body{padding-inline:max(16px,env(safe-area-inset-left,0px))}
 .gth{overflow-x:auto}
 .pg .gm img{max-width:100%}
 @media (max-width:900px){.pg{grid-template-columns:minmax(0,1fr)}.kc-opts{flex-wrap:wrap}}
+
+/* correções auditoria 17/12/2026 */
+.ci .ctl button{width:44px;height:44px;min-width:44px;min-height:44px}
+.ci .ctl .rm{width:auto;min-height:44px;padding:.5rem .4rem}
+.gth button{min-width:44px;min-height:44px}
+.gth button[aria-pressed="true"]{border-color:var(--sky);box-shadow:0 0 0 2px var(--blue)}
+.arts label{min-height:48px}
+.stepper button{min-width:48px;min-height:48px}
+.opt-error{margin:0}
+@media (max-width:640px){
+  .cartw{padding-bottom:2rem}
+  .cs .tot{padding-right:.25rem}
+}

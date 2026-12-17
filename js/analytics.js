@@ -20,7 +20,7 @@
   document.addEventListener("click", function(e){
     var a = e.target.closest && e.target.closest("a[href]"); if(!a) return;
     var h = a.href || "";
-    if(/wa\.me|api\.whatsapp/.test(h)) smTrack("clique_whatsapp", {pagina: location.pathname});
-    else if(/instagram\.com|ig\.me/.test(h)) smTrack("clique_instagram", {pagina: location.pathname});
+    if(/wa\.me|api\.whatsapp/.test(h)) smTrack("clique_whatsapp", {pagina: location.pathname, etapa: "clique"});
+    else if(/instagram\.com|ig\.me/.test(h)) smTrack("clique_instagram", {pagina: location.pathname, etapa: "clique"});
   }, true);
 })();

@@ -280,7 +280,7 @@
     if((b=t.closest("[data-inc]"))){ i=+b.getAttribute("data-inc"); if(cart[i]) cart[i].qty=Math.min(99,cart[i].qty+1); focusSel='[data-inc="'+i+'"]'; }
     else if((b=t.closest("[data-dec]"))){ i=+b.getAttribute("data-dec"); if(cart[i]) cart[i].qty=Math.max(1,cart[i].qty-1); focusSel='[data-dec="'+i+'"]'; }
     else if((b=t.closest("[data-rm]"))){ i=+b.getAttribute("data-rm"); cart.splice(i,1); focusSel='[data-rm="'+Math.min(i,Math.max(0,cart.length-1))+'"]'; }
-    else if(t.id==="clr"||t.id==="clr2"){ if(confirm("Esvaziar o carrinho?")){ cart=[]; cartName=""; } else return; }
+    else if(t.id==="clr"||t.id==="clr2"){ cart=[]; cartName=""; toast("Carrinho esvaziado."); }
     else if(t.closest("#send")){
       var send=$("send"), key=orderKey();
       send.href=wa(build());

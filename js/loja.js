@@ -29,7 +29,7 @@
   }
   function sig(l){ return [l.pid,l.tam,l.cor,l.nome,l.arte,l.obs].join("§"); }
   function toast(m){ $("toastMsg").textContent=m; $("toast").hidden=false; clearTimeout(toastT); toastT=setTimeout(function(){ $("toast").hidden=true; },2800); }
-  function ARTES(){ return [["pronta","Já tenho a arte em PNG transparente em alta resolução ou arquivo vetorial","Sem custo"],["vetorizar","Preciso que vocês vetorizem","+ "+money(C.vetorizacao)],["custom","Quero uma arte customizada","A consultar"]]; }
+  function ARTES(){ return [["pronta","Já tenho a arte em PNG transparente em alta resolução ou arquivo vetorial","Sem custo"],["vetorizar","Preciso que vocês vetorizem — só tenho foto/print ou logo borrada; redesenhar limpa e nítida pra estampar","+ "+money(C.vetorizacao)],["custom","Quero uma arte customizada","A consultar"]]; }
   var ARTL = {pronta:"Arte pronta (PNG transparente em alta resolução ou arquivo vetorial)",vetorizar:"Vetorizar a arte (+"+money(C.vetorizacao)+")",custom:"Arte customizada (a consultar)"};
 
   /* ---------- catálogo ---------- */
